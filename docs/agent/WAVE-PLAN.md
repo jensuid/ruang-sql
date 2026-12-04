@@ -1,6 +1,6 @@
 # WAVE-PLAN — v1 (APPROVED, executed)
 
-Status: **WAVES 1–3 COMPLETE** · mode per wave: INJECTION + sequential (single integrator).
+Status: **WAVES 1–4 COMPLETE** · mode per wave: INJECTION + sequential (single integrator).
 Approved at intake under the human autonomy grant (D-08); artifacts reviewed at G6.
 
 ## Wave 1 — Foundation ✅
@@ -31,5 +31,13 @@ Approved at intake under the human autonomy grant (D-08); artifacts reviewed at 
 | 12 | T-12 CSV import/export | T-11 | DONE | 16 CSV tests + E2E import/export |
 | 13 | T-13 Skill Map, My Work, QA | T-10, T-11, T-12 | DONE | frames + a11y/offline checks |
 
-NEXT: (none — wave 3 complete)
-GATE: **G6 release review** (human) — open.
+## Wave 4 — Stage 4 expansion ✅
+
+| Order | Task | Depends | Status | Evidence |
+|---|---|---|---|---|
+| 14 | T-16 Library dataset + fixtures | T-03 | DONE | `fixtures.test` 12 tests · anomalies on 3 fixtures |
+| 15 | T-17 Six library missions | T-16 | DONE | `missions.test` runs 24 solutions on their own 3 fixtures |
+| 16 | T-18 Dataset switcher, grouped missions, aggregate My Work | T-17 | DONE | `library.spec` 3 E2E · 122 unit · 31 E2E |
+
+NEXT: (none — wave 4 complete)
+GATE: **G6 release review** — accepted 2026-12-04; subsequent releases ship as maintenance.

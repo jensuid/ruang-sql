@@ -14,7 +14,7 @@ export interface WorkerState {
 }
 
 /** Create a worker for one context (mission sandbox or explore project). */
-export function useSqlWorker(seed: Seed | null): WorkerState {
+export function useSqlWorker(seed: Seed | null, datasetKey = ''): WorkerState {
   const [state, setState] = useState<WorkerState>({
     client: null,
     tables: [],
@@ -23,10 +23,15 @@ export function useSqlWorker(seed: Seed | null): WorkerState {
     timeout: false,
     refreshTables: async () => undefined,
   });
-  const seedKey = seed ? (seed.kind === 'bytes' ? `bytes:${seed.bytes.length}` : `sql:${seed.sql.length}`) : 'none';
+  const seedKey = seed
+    ? `${datasetKey}|${seed.kind === 'bytes' ? `bytes:${seed.bytes.length}` : `sql:${seed.sql.length}`}`
+    : 'none';
 
   useEffect(() => {
-    if (!seed) return;
+    if (!seed) {
+      setState((prev) => ({ ...prev, client: null, tables: [], status: 'loading', error: null }));
+      return;
+    }
     let cancelled = false;
     let created: SqlWorkerClient | null = null;
     setState((prev) => ({ ...prev, status: 'loading', error: null, timeout: false }));

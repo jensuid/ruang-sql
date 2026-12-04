@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Download, FileUp, Play, RotateCcw, Save } from 'lucide-react';
-import { VISIBLE_SEED } from '../../content/datasets';
+import { DATASET_ORDER, datasetMeta, getDatasetFixtures } from '../../content';
 import { useRepository } from '../../state/repository';
 import { useSqlWorker } from '../../state/useSqlWorker';
 import type { RunResult, Seed, SqlError } from '../../runtime/protocol';
@@ -20,9 +20,16 @@ import { cn } from '../../lib/cn';
 
 export function ExploreLab({ onProgress }: { onProgress: () => void }) {
   const { repo } = useRepository();
+  const [datasetId, setDatasetId] = useState(() => {
+    const stored = localStorage.getItem('ui.dataset');
+    return stored && DATASET_ORDER.includes(stored) ? stored : DATASET_ORDER[0]!;
+  });
+  const projectId = datasetId === DATASET_ORDER[0] ? 'default' : `default:${datasetId}`;
   const [seed, setSeed] = useState<Seed | null>(null);
-  const { client, tables, status, error, refreshTables } = useSqlWorker(seed);
-  const [sql, setSql] = useState('SELECT * FROM pelanggan LIMIT 10;');
+  const { client, tables, status, error, refreshTables } = useSqlWorker(seed, datasetId);
+  const [sql, setSql] = useState(
+    () => `SELECT * FROM ${getDatasetFixtures(datasetId).tables[0]} LIMIT 10;`,
+  );
   const [result, setResult] = useState<RunResult | null>(null);
   const [runError, setRunError] = useState<SqlError | null>(null);
   const [running, setRunning] = useState(false);
@@ -39,33 +46,40 @@ export function ExploreLab({ onProgress }: { onProgress: () => void }) {
   const snapshotTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
+    localStorage.setItem('ui.dataset', datasetId);
     let cancelled = false;
+    setSeed(null);
+    setResult(null);
+    setRunError(null);
+    setSql(`SELECT * FROM ${getDatasetFixtures(datasetId).tables[0]} LIMIT 10;`);
     void (async () => {
-      const project = await repo?.getProject();
+      const project = await repo?.getProject(projectId);
       if (cancelled) return;
       setSeed(
-        project?.snapshot ? { kind: 'bytes', bytes: project.snapshot } : { kind: 'sql', sql: VISIBLE_SEED },
+        project?.snapshot
+          ? { kind: 'bytes', bytes: project.snapshot }
+          : { kind: 'sql', sql: getDatasetFixtures(datasetId).visible.seedSql },
       );
     })();
     return () => {
       cancelled = true;
     };
-  }, [repo]);
+  }, [datasetId, projectId, repo]);
 
   const refreshSaved = useCallback(async () => {
     if (!repo) return;
-    setSaved(await repo.listQueries());
+    setSaved(await repo.listQueries(projectId));
   }, [repo]);
 
   useEffect(() => {
     void refreshSaved();
-  }, [refreshSaved]);
+  }, [refreshSaved, projectId]);
 
   const persistSnapshot = useCallback(async () => {
     if (!client || !repo) return;
     const bytes = await client.snapshot();
-    await repo.saveSnapshot(bytes);
-  }, [client, repo]);
+    await repo.saveSnapshot(bytes, projectId);
+  }, [client, projectId, repo]);
 
   const run = useCallback(async () => {
     if (!client || running) return;
@@ -81,9 +95,9 @@ export function ExploreLab({ onProgress }: { onProgress: () => void }) {
           : `Query selesai dalam ${formatDuration(outcome.elapsedMs)}.`,
       );
       await repo?.recordRun({
-        projectId: 'default',
+        projectId,
         sql,
-        datasetId: 'toko-kecil@1',
+        datasetId,
         status: outcome.error ? 'error' : 'ok',
         rowsPreview: outcome.statements.at(-1)?.rowCount ?? 0,
         durationMs: outcome.elapsedMs,
@@ -96,21 +110,21 @@ export function ExploreLab({ onProgress }: { onProgress: () => void }) {
     } finally {
       setRunning(false);
     }
-  }, [client, persistSnapshot, repo, running, sql]);
+  }, [client, datasetId, persistSnapshot, projectId, repo, running, sql]);
 
   const resetDatabase = useCallback(async () => {
     if (!client) return;
     await client.reset();
-    await repo?.clearSnapshot();
+    await repo?.clearSnapshot(projectId);
     setResult(null);
     setRunError(null);
     setAnnouncement('Database Explore dikembalikan ke data awal.');
-  }, [client, repo]);
+  }, [client, projectId, repo]);
 
   const saveQuery = useCallback(async () => {
     if (!repo || !title.trim()) return;
     await repo.saveQuery({
-      projectId: 'default',
+      projectId,
       title: title.trim(),
       sql,
       notes: '',
@@ -121,7 +135,7 @@ export function ExploreLab({ onProgress }: { onProgress: () => void }) {
     setSavedFlash('Query tersimpan.');
     await refreshSaved();
     onProgress();
-  }, [onProgress, refreshSaved, repo, sql, title]);
+  }, [onProgress, projectId, refreshSaved, repo, sql, title]);
 
   const schema = useMemo(() => {
     const map: Record<string, string[]> = {};
@@ -190,7 +204,22 @@ export function ExploreLab({ onProgress }: { onProgress: () => void }) {
             Tidak ada benar/salah. Database bertahan antar sesi selama kamu tidak me-reset-nya.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <label htmlFor="dataset" className="sr-only">
+            Dataset
+          </label>
+          <select
+            id="dataset"
+            value={datasetId}
+            onChange={(event) => setDatasetId(event.target.value)}
+            className="h-8 rounded-md border border-control-line bg-surface px-2 text-[12.5px]"
+          >
+            {DATASET_ORDER.map((id) => (
+              <option key={id} value={id}>
+                {datasetMeta(id).label}
+              </option>
+            ))}
+          </select>
           {savedFlash && <Badge tone="ok">{savedFlash}</Badge>}
           <Button variant="secondary" size="sm" onClick={() => fileInput.current?.click()}>
             <FileUp className="size-3.5" /> Impor CSV
@@ -391,7 +420,7 @@ export function ExploreLab({ onProgress }: { onProgress: () => void }) {
 
         <Panel
           eyebrow="Dataset"
-          title="toko-kecil@1"
+          title={datasetMeta(datasetId).label}
           className="min-h-0"
           bodyClassName="overflow-auto"
           actions={

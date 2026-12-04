@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { ArrowRight, Compass, LayoutGrid, Sparkles, Target } from 'lucide-react';
-import { MISSIONS, SKILLS, getMission, missionSkills } from '../../content';
+import { SHOP_DATASET_ID, SKILLS, getMission, missionSkills, missionsForDataset } from '../../content';
 import { recommendMissions } from '../../content/recommend';
 import type { Attempt, SkillProgress } from '../../db/schema';
 import type { MissionStatus } from '../../App';
@@ -28,11 +28,12 @@ export function Home({
   onExplore: () => void;
   onSkills: () => void;
 }) {
-  const passed = MISSIONS.filter((m) => statuses.get(m.id) !== 'none');
-  const next = MISSIONS.find((m) => statuses.get(m.id) === 'none') ?? MISSIONS[0]!;
+  const shopMissions = missionsForDataset(SHOP_DATASET_ID);
+  const passed = shopMissions.filter((m) => statuses.get(m.id) !== 'none');
+  const next = shopMissions.find((m) => statuses.get(m.id) === 'none') ?? shopMissions[0]!;
   const resume = lastMissionId ? getMission(lastMissionId) : undefined;
   const recommendations = useMemo(
-    () => (progress.length === 0 ? [] : recommendMissions(MISSIONS, progress, statuses, 3)),
+    () => (progress.length === 0 ? [] : recommendMissions(shopMissions, progress, statuses, 3)),
     [progress, statuses],
   );
   const independent = attempts.filter(
@@ -82,7 +83,7 @@ export function Home({
             </div>
             <div className="mt-4 flex items-center justify-between gap-3">
               <p className="text-[12px] text-muted">
-                {passed.length} dari {MISSIONS.length} misi sudah kamu temui
+                {passed.length} dari {shopMissions.length} misi sudah kamu temui
               </p>
               <Button variant="secondary" onClick={() => onStart(next.id)}>
                 Buka misi
@@ -101,6 +102,17 @@ export function Home({
               <p className="mt-2 text-[12px] text-muted">
                 Ada pelanggan tanpa pesanan, kota kosong, dan total yang seri — sengaja.
               </p>
+            </Card>
+
+            <Card className="p-4">
+              <p className="label-caps">Dataset kedua</p>
+              <p className="mt-1 font-medium">Perpustakaan kota</p>
+              <p className="mt-0.5 text-[12.5px] text-ink-2">
+                20 anggota · 15 buku · 60 peminjaman — skill yang sama, skema berbeda.
+              </p>
+              <Button variant="link" className="mt-1 h-auto px-0" onClick={onBrowse}>
+                Lihat 6 misi perpustakaan
+              </Button>
             </Card>
 
             <Card className="p-4">

@@ -117,6 +117,18 @@ Tests: `projectPackage.test`, `repositories.test`, `project.spec`.
 Rank missions from `SkillProgress` (weak/assisted/untouched skills first, independent excluded) and
 surface the top three on Home with a reason. Tests: `recommend.test`, `recommend.spec`.
 
+### T-16 · Library dataset + fixtures — Stage 4
+`perpustakaan@1`: anggota/buku/peminjaman with the same pedagogical anomalies, two deterministic
+hidden fixtures, dataset registry + fixture resolver. Tests: `fixtures.test` (12).
+
+### T-17 · Six library missions — Stage 4
+p01–p06 reusing existing skills in a new schema; content lint runs every solution on its dataset's
+three fixtures. Tests: `missions.test` (9).
+
+### T-18 · Dataset-aware surfaces — Stage 4
+Mission Lab seeds/checks per mission dataset; Missions grouped by dataset; Explore dataset switcher
+with per-dataset projects; My Work lists both; Skill map labels context. Tests: `library.spec` (3).
+
 ## Deferred (nothing blocking)
 - Cloud sync, AI tutor, dataset marketplace (spec §3.5 non-goals / §12.2 P2 expansion).
 

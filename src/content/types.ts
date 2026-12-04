@@ -70,7 +70,19 @@ export interface Fixture {
   id: string;
   label: string;
   seedSql: string;
-  customerCount: number;
-  orderCount: number;
+  /** Human-readable row summary, e.g. "24 pelanggan · 48 pesanan". */
+  summary?: string;
+  customerCount?: number;
+  orderCount?: number;
   hidden: boolean;
+}
+
+/** All fixtures for one dataset: one visible + ≥2 hidden, schema-equivalent. */
+export interface DatasetFixtures {
+  id: string;
+  label: string;
+  description: string;
+  tables: string[];
+  visible: Fixture;
+  hidden: Fixture[];
 }

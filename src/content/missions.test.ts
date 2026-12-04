@@ -2,28 +2,56 @@ import { describe, expect, it } from 'vitest';
 import { loadSqlJs } from '../../tests/helpers/sql';
 import { executeSql, introspect, selectResultStatement } from '../runtime/sqlCore';
 import { LIMITS } from '../runtime/limits';
-import { MISSIONS, SKILL_BY_ID, SKILLS, getMission } from './index';
-import { VISIBLE_SEED } from './datasets';
-import { HIDDEN_FIXTURES, fixtureSeed } from './fixtures';
-import { PHASES } from './index';
+import {
+  DATASET_ORDER,
+  MISSIONS,
+  MISSIONS_BY_DATASET,
+  PHASES,
+  SKILLS,
+  SKILL_BY_ID,
+  getMission,
+  missionsForDataset,
+  nextMission,
+  previousMission,
+} from './index';
+import { getDatasetFixtures } from './fixtures';
 
-const fixtureIds = ['visible', ...HIDDEN_FIXTURES.map((f) => f.id)];
-
-function seedFor(id: string): string {
-  return fixtureSeed(id, VISIBLE_SEED);
-}
+const DATASETS = DATASET_ORDER.map((id) => getDatasetFixtures(id));
 
 describe('mission registry', () => {
-  it('has the 18 topics with dense, unique ordering', () => {
-    expect(MISSIONS).toHaveLength(18);
-    const orders = MISSIONS.map((m) => m.order);
-    expect(orders).toEqual(Array.from({ length: 18 }, (_, i) => i + 1));
-    const ids = MISSIONS.map((m) => m.id);
-    expect(new Set(ids).size).toBe(18);
-    for (const mission of MISSIONS) {
-      expect(mission.id).toBe(`m${String(mission.order).padStart(2, '0')}`);
-      expect(PHASES.some((p) => p.id === mission.phase)).toBe(true);
+  it('has two datasets with dense, unique ordering inside each', () => {
+    expect(MISSIONS).toHaveLength(24);
+    expect(missionsForDataset('toko-kecil@1')).toHaveLength(18);
+    expect(missionsForDataset('perpustakaan@1')).toHaveLength(6);
+
+    for (const dataset of DATASETS) {
+      const missions = MISSIONS_BY_DATASET[dataset.id]!;
+      expect(missions.map((m) => m.order)).toEqual(
+        Array.from({ length: missions.length }, (_, i) => i + 1),
+      );
+      expect(new Set(missions.map((m) => m.id)).size).toBe(missions.length);
+      for (const mission of missions) {
+        expect(mission.datasetId).toBe(dataset.id);
+        expect(PHASES.some((p) => p.id === mission.phase)).toBe(true);
+      }
     }
+
+    const shop = missionsForDataset('toko-kecil@1');
+    expect(shop.map((m) => m.id)).toEqual(
+      Array.from({ length: 18 }, (_, i) => `m${String(i + 1).padStart(2, '0')}`),
+    );
+    const library = missionsForDataset('perpustakaan@1');
+    expect(library.map((m) => m.id)).toEqual(
+      Array.from({ length: 6 }, (_, i) => `p${String(i + 1).padStart(2, '0')}`),
+    );
+  });
+
+  it('keeps navigation inside the dataset', () => {
+    expect(previousMission('p02')?.id).toBe('p01');
+    expect(nextMission('p02')?.id).toBe('p03');
+    expect(nextMission('p06')).toBeUndefined();
+    expect(nextMission('m18')).toBeUndefined();
+    expect(getMission('p04')?.datasetId).toBe('perpustakaan@1');
   });
 
   it('has no orphan skills and no unknown skill ids', () => {
@@ -39,9 +67,12 @@ describe('mission registry', () => {
     }
   });
 
-  it('is resolvable by id and navigable', () => {
-    expect(getMission('m07')?.order).toBe(7);
-    expect(getMission('nope')).toBeUndefined();
+  it('reuses the same skills across datasets (transfer, not memorisation)', () => {
+    const shopSkills = new Set(missionsForDataset('toko-kecil@1').flatMap((m) => m.skillIds));
+    const shared = missionsForDataset('perpustakaan@1')
+      .flatMap((m) => m.skillIds)
+      .filter((id) => shopSkills.has(id));
+    expect(shared.length).toBeGreaterThanOrEqual(6);
   });
 });
 
@@ -51,7 +82,6 @@ describe('mission content contract', () => {
       expect(mission.story.length, `${mission.id} story`).toBeGreaterThan(20);
       expect(mission.question.endsWith('?'), `${mission.id} question: "${mission.question}"`).toBe(true);
       expect(mission.goal.length, `${mission.id} goal`).toBeGreaterThan(10);
-      expect(mission.datasetId, `${mission.id} dataset`).toBe('toko-kecil@1');
       expect(mission.hints, `${mission.id} hints`).toHaveLength(3);
       expect(new Set(mission.hints).size, `${mission.id} distinct hints`).toBe(3);
       for (const hint of mission.hints) expect(hint.length, `${mission.id} hint`).toBeGreaterThan(10);
@@ -81,45 +111,42 @@ describe('mission content contract', () => {
 
   it('declares at least two hidden fixtures per mission', () => {
     for (const mission of MISSIONS) {
-      expect(mission.eval.fixtures.hidden.length).toBeGreaterThanOrEqual(2);
+      expect(mission.eval.fixtures.hidden.length, mission.id).toBeGreaterThanOrEqual(2);
       expect(mission.eval.fixtures.visible).toBe('visible');
     }
   });
 });
 
-describe('mission SQL against every fixture', () => {
+describe('mission SQL against every fixture of its dataset', () => {
   it('runs every solution cleanly and matches its column contract', async () => {
     const SQL = await loadSqlJs();
     for (const mission of MISSIONS) {
-      for (const fixtureId of fixtureIds) {
+      const dataset = getDatasetFixtures(mission.datasetId);
+      const fixtures = [dataset.visible, ...dataset.hidden];
+      for (const fixture of fixtures) {
         const db = new SQL.Database();
-        db.run(seedFor(fixtureId));
+        db.run(fixture.seedSql);
         const run = executeSql(db, mission.solutionSql, {
           limits: LIMITS,
           deadline: Date.now() + LIMITS.timeoutMs,
         });
-        expect(
-          run.error,
-          `${mission.id} / ${fixtureId}: ${run.error?.message ?? ''}`,
-        ).toBeUndefined();
+        expect(run.error, `${mission.id} / ${fixture.id}: ${run.error?.message ?? ''}`).toBeUndefined();
 
         const selected = selectResultStatement(run, mission.eval.resultSelection);
-        expect(selected, `${mission.id}/${fixtureId} has a result set`).toBeDefined();
-        expect(
-          selected!.columns.length,
-          `${mission.id}/${fixtureId} column count`,
-        ).toBe(mission.eval.columns.count);
+        expect(selected, `${mission.id}/${fixture.id} has a result set`).toBeDefined();
+        expect(selected!.columns.length, `${mission.id}/${fixture.id} column count`).toBe(
+          mission.eval.columns.count,
+        );
 
         if (mission.eval.columns.expectNames) {
-          expect(selected!.columns, `${mission.id}/${fixtureId} names`).toEqual(
+          expect(selected!.columns, `${mission.id}/${fixture.id} names`).toEqual(
             mission.challenge.requiredColumns,
           );
         }
 
         if (mission.eval.state?.kind === 'table') {
           for (const table of mission.eval.state.tables) {
-            const names = introspect(db).map((t) => t.name);
-            expect(names, `${mission.id} table ${table}`).toContain(table);
+            expect(introspect(db).map((t) => t.name), `${mission.id} table ${table}`).toContain(table);
           }
         }
 

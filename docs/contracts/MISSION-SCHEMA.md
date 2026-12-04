@@ -1,4 +1,8 @@
-# CONTRACT — MISSION SCHEMA v1 (frozen)
+# CONTRACT — MISSION SCHEMA v1.1 (frozen)
+
+**Changelog v1.1:** `datasetId` now selects one of several datasets (`toko-kecil@1`,
+`perpustakaan@1`); evaluation fixtures resolve per dataset. Mission ids are unique globally while
+`order` is dense **within** a dataset (shop `m01…m18`, library `p01…p06`).
 
 Owner: `src/content/types.ts`. Consumers: content modules, evaluator, content-lint tests.
 One mission = one question + one dataset contract + one success contract (§6.1 L332–346).

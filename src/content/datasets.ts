@@ -160,3 +160,104 @@ export const SCHEMA_CONTRACT = {
     { name: 'tanggal', type: 'TEXT', notNull: true, pk: false },
   ],
 } as const;
+
+
+/* ========================================================================== *
+ * Dataset 2 — perpustakaan@1 (Stage 4 thematic expansion)
+ * ========================================================================== */
+
+export const LIBRARY_DATASET_ID = 'perpustakaan@1';
+
+export interface AnggotaRow {
+  id: number;
+  nama: string;
+  kota: string | null;
+  bergabung: string;
+  aktif: number;
+}
+
+export interface BukuRow {
+  id: number;
+  judul: string;
+  kategori: string;
+  tahun: number;
+}
+
+export interface PeminjamanRow {
+  id: number;
+  anggota_id: number;
+  buku_id: number;
+  tanggal_pinjam: string;
+  tanggal_kembali: string | null;
+  terlambat_hari: number;
+}
+
+export function buildLibrarySeed(data: {
+  anggota: AnggotaRow[];
+  buku: BukuRow[];
+  peminjaman: PeminjamanRow[];
+}): string {
+  const lines: string[] = [
+    'CREATE TABLE anggota (',
+    '  id INTEGER PRIMARY KEY,',
+    '  nama TEXT NOT NULL,',
+    '  kota TEXT,',
+    '  bergabung TEXT NOT NULL,',
+    '  aktif INTEGER NOT NULL',
+    ');',
+    'CREATE TABLE buku (',
+    '  id INTEGER PRIMARY KEY,',
+    '  judul TEXT NOT NULL,',
+    '  kategori TEXT NOT NULL,',
+    '  tahun INTEGER NOT NULL',
+    ');',
+    'CREATE TABLE peminjaman (',
+    '  id INTEGER PRIMARY KEY,',
+    '  anggota_id INTEGER NOT NULL REFERENCES anggota(id),',
+    '  buku_id INTEGER NOT NULL REFERENCES buku(id),',
+    '  tanggal_pinjam TEXT NOT NULL,',
+    '  tanggal_kembali TEXT,',
+    '  terlambat_hari INTEGER NOT NULL',
+    ');',
+  ];
+  for (const a of data.anggota) {
+    lines.push(
+      `INSERT INTO anggota (id, nama, kota, bergabung, aktif) VALUES (${a.id}, ${sqlString(a.nama)}, ${sqlString(a.kota)}, ${sqlString(a.bergabung)}, ${a.aktif});`,
+    );
+  }
+  for (const b of data.buku) {
+    lines.push(
+      `INSERT INTO buku (id, judul, kategori, tahun) VALUES (${b.id}, ${sqlString(b.judul)}, ${sqlString(b.kategori)}, ${b.tahun});`,
+    );
+  }
+  for (const p of data.peminjaman) {
+    lines.push(
+      `INSERT INTO peminjaman (id, anggota_id, buku_id, tanggal_pinjam, tanggal_kembali, terlambat_hari) VALUES (${p.id}, ${p.anggota_id}, ${p.buku_id}, ${sqlString(p.tanggal_pinjam)}, ${sqlString(p.tanggal_kembali)}, ${p.terlambat_hari});`,
+    );
+  }
+  return lines.join('\n');
+}
+
+export const LIBRARY_SCHEMA_CONTRACT = {
+  anggota: [
+    { name: 'id', type: 'INTEGER', notNull: false, pk: true },
+    { name: 'nama', type: 'TEXT', notNull: true, pk: false },
+    { name: 'kota', type: 'TEXT', notNull: false, pk: false },
+    { name: 'bergabung', type: 'TEXT', notNull: true, pk: false },
+    { name: 'aktif', type: 'INTEGER', notNull: true, pk: false },
+  ],
+  buku: [
+    { name: 'id', type: 'INTEGER', notNull: false, pk: true },
+    { name: 'judul', type: 'TEXT', notNull: true, pk: false },
+    { name: 'kategori', type: 'TEXT', notNull: true, pk: false },
+    { name: 'tahun', type: 'INTEGER', notNull: true, pk: false },
+  ],
+  peminjaman: [
+    { name: 'id', type: 'INTEGER', notNull: false, pk: true },
+    { name: 'anggota_id', type: 'INTEGER', notNull: true, pk: false },
+    { name: 'buku_id', type: 'INTEGER', notNull: true, pk: false },
+    { name: 'tanggal_pinjam', type: 'TEXT', notNull: true, pk: false },
+    { name: 'tanggal_kembali', type: 'TEXT', notNull: false, pk: false },
+    { name: 'terlambat_hari', type: 'INTEGER', notNull: true, pk: false },
+  ],
+} as const;

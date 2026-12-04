@@ -25,7 +25,7 @@ Environment: macOS (Intel), Node 24.19.0, pnpm 11.28.5, system Google Chrome.
 | Contrast (WCAG AA) | 2026-12-04 | `pnpm check:contrast` | light + dark, 17 pairs each → `ALL PASS` (text ≥4.5:1, control boundary ≥3:1) |
 | Keyboard-only core journey | 2026-12-04 | `pnpm exec playwright test tests/e2e/a11y.spec.ts` | 3 passed — Tab→skip link→CTA→editor→⌘⏎ run→⌘⇧⏎ check |
 | Markup audit (all screens) | 2026-12-04 | same suite | no unnamed buttons, unlabeled inputs, positive tabindex; exactly 1 `h1`; live region present per screen |
-| Performance (NFR-02) | 2026-12-04 | `pnpm e2e` (`perf.spec`) | `run_ms=150–479`, `home_interactive_ms=1525–1967`, `first_result_ms=3718–5526` (cold, includes 688 kB wasm), capped 1 000-row query `688–1084 ms` with 500 rendered rows |
+| Performance (NFR-02) | 2026-12-04 | `pnpm e2e` (`perf.spec`) | gated: `run_ms` and capped-query < 2500 ms (observed 150–754 / 545–1508); informational: `home_interactive_ms` 1.1–2.0 s, cold 3.5–6.9 s incl. wasm compile |
 | Design revision 2 (E1–E3) | 2026-12-04 | `pnpm e2e` | **21 passed** (adds 3 resize tests, palette switching/persistence, palette frames) |
 | Design revision 3 (E1/E2/E3) | 2026-12-04 | `pnpm e2e` | **23 passed** (adds 1267 px overflow test + 1024 px title test) |
 | Coach shrink-safety | 2026-12-04 | `layout.spec` | at minimum pane width: no descendant paints past the panel; page overflow ≤1 px |
@@ -35,7 +35,10 @@ Environment: macOS (Intel), Node 24.19.0, pnpm 11.28.5, system Google Chrome.
 | FR-27 recommendations | 2026-12-04 | `recommend.test` (5) + `recommend.spec` | weak/assisted/untouched ordering, independent excluded, Home list after a pass |
 | Offline reload (FR-25) | 2026-12-04 | `offline.spec` | network off → reload → mission opens → SQL returns 24 rows |
 | CSP under wasm | 2026-12-04 | `offline.spec` | zero `Refused to` / CSP console errors during a query |
-| Full E2E suite | 2026-12-04 | `pnpm e2e` | **28 passed** (journeys, AC-03/07/08/10, a11y, perf, layout, CSV, privacy, package, recommendations) |
+| Library dataset anomalies | 2026-12-04 | `fixtures.test` | 3 fixtures each: unreturned loans, 2 never-borrowed books, heavy borrowers, 2 inactive, 2 NULL cities, no FK violations |
+| Library missions | 2026-12-04 | `missions.test` | 24 missions × their own 3 fixtures: solutions run clean, column contract matches |
+| Dataset switcher | 2026-12-04 | `library.spec` | library mission passes; Explore switches shop↔library with separate projects; Home points to the second dataset |
+| Full E2E suite | 2026-12-04 | `pnpm e2e` | **31 passed** (journeys, AC-03/07/08/10, a11y, perf, layout, CSV, privacy, package, recommendations) |
 | Cross-browser (CI) | 2026-12-04 | GitHub Actions runs `47316200073` | **firefox: success · webkit: success · chrome (verify): success** — all 28 E2E per engine |
 | GitHub Pages deploy | 2026-12-04 | run `47316200124` | success — https://jensuid.github.io/ruang-sql/ returns 200, assets under `/ruang-sql/`, SW scope correct |
 

@@ -23,7 +23,7 @@ pnpm dev            # http://localhost:5173
 pnpm build          # typecheck + production build
 pnpm preview        # serve dist/
 pnpm test           # 103 unit tests (vitest)
-pnpm e2e            # 28 E2E: journeys, acceptance, a11y, perf, CSV, offline, privacy
+pnpm e2e            # 31 E2E: journeys, acceptance, a11y, perf, CSV, offline, two datasets
 pnpm check:contrast # WCAG AA audit of the design tokens (light + dark)
 ```
 
@@ -36,7 +36,7 @@ Toolchain rules for this repo: **pnpm** for JavaScript, **uv** for any Python (s
 |---|---|
 | Mission Lab: brief, schema explorer, editor, results, coach, hints, debrief | done |
 | Layered evaluator (7 layers, hidden fixtures, DML/DDL/plan checks) | done |
-| 18 missions across 5 phases, incl. capstone | done |
+| 24 missions across 2 datasets | done |
 | Explore Lab: free SQL, persistent sandbox, saved queries, history, CSV import/export | done |
 | Skill map, My Work, autosaved drafts, resume-last-mission | done |
 | Project package export/import + skill-based recommendations | done |

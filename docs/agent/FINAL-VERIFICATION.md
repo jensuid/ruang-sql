@@ -26,6 +26,7 @@ Each row: `check · gate · evidence · fresh?` — `fresh?` must be `yes` (re-r
 | No CDN asset URLs in the bundle | G6 | dist scan → only namespace/doc URLs | yes |
 | Cross-browser (Chrome/Firefox/WebKit) | G6 | CI run 47316200073: all three engine jobs green (28 E2E each) | yes |
 | Production deployment | G6 | https://jensuid.github.io/ruang-sql/ → 200; deployed Chrome smoke: title, mission query, SW active | yes |
+| Stage 4 dataset expansion | G6 | `perpustakaan@1` + 6 missions; 24 solutions validated on 3 fixtures each | yes |
 | Type direction changed per E1 (sturdier faces) | G6 | Plus Jakarta Sans + Fraunces; frames regenerated | yes |
 | Accent palette system per E2, no orange default | G6 | 4 palettes × light/dark, contrast audit ALL PASS | yes |
 | Table surface identity per E3 | G6 | captioned result card + schema table cards; frames | yes |

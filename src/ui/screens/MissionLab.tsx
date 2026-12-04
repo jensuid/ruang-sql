@@ -9,8 +9,15 @@ import {
   RotateCcw,
   SquareTerminal,
 } from 'lucide-react';
-import { getMission, missionSkills, nextMission, previousMission } from '../../content';
-import { VISIBLE_SEED } from '../../content/datasets';
+import {
+  SHOP_DATASET_ID,
+  datasetMeta,
+  getDatasetFixtures,
+  getMission,
+  missionSkills,
+  nextMission,
+  previousMission,
+} from '../../content';
 import { fixtureSeed } from '../../content/fixtures';
 import { useRepository } from '../../state/repository';
 import { useSqlWorker } from '../../state/useSqlWorker';
@@ -53,8 +60,12 @@ export function MissionLab({
 }) {
   const mission = getMission(missionId);
   const { repo } = useRepository();
-  const seed = useMemo<Seed>(() => ({ kind: 'sql', sql: VISIBLE_SEED }), []);
-  const { client, tables, status: workerStatus, error: workerError } = useSqlWorker(seed);
+  const datasetId = mission?.datasetId ?? SHOP_DATASET_ID;
+  const seed = useMemo<Seed>(
+    () => ({ kind: 'sql', sql: getDatasetFixtures(datasetId).visible.seedSql }),
+    [datasetId],
+  );
+  const { client, tables, status: workerStatus, error: workerError } = useSqlWorker(seed, datasetId);
 
   const [sql, setSql] = useState('');
   const [draftLoaded, setDraftLoaded] = useState(false);
@@ -140,7 +151,7 @@ export function MissionLab({
     const ids = [mission.eval.fixtures.visible, ...mission.eval.fixtures.hidden];
     return {
       ...mission.eval,
-      fixtures: ids.map((id) => ({ id, seedSql: fixtureSeed(id, VISIBLE_SEED) })),
+      fixtures: ids.map((id) => ({ id, seedSql: fixtureSeed(mission.datasetId, id) })),
     };
   }, [mission]);
 
@@ -296,6 +307,7 @@ export function MissionLab({
               MISI {String(mission.order).padStart(2, '0')}
             </span>
             <Badge tone="neutral">{mission.phase}</Badge>
+            <Badge tone="info">{datasetMeta(mission.datasetId).label}</Badge>
             {missionSkills(mission).map((skill) => (
               <Badge key={skill.id} tone="accent">
                 {skill.label}

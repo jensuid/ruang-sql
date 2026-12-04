@@ -263,6 +263,10 @@ export class Repository {
     return row;
   }
 
+  async listAllQueries(): Promise<SavedQuery[]> {
+    return this.db.getAll('savedQueries');
+  }
+
   async listQueries(projectId = DEFAULT_PROJECT_ID): Promise<SavedQuery[]> {
     const rows = await this.db.getAllFromIndex('savedQueries', 'by-project', projectId);
     return rows.sort((a, b) => b.updatedAt - a.updatedAt);
@@ -285,6 +289,11 @@ export class Repository {
     await guarded(() => this.db.put('queryRuns', run));
     await this.pruneRuns(run.projectId);
     return run;
+  }
+
+  async listAllRuns(): Promise<QueryRun[]> {
+    const rows = await this.db.getAll('queryRuns');
+    return rows.sort((a, b) => b.executedAt - a.executedAt);
   }
 
   async listRuns(projectId = DEFAULT_PROJECT_ID): Promise<QueryRun[]> {

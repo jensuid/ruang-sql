@@ -2,6 +2,24 @@
 
 All notable changes to Ruang SQL. Format loosely follows Keep a Changelog; versions are the app's.
 
+## [0.4.0] — 2026-12-04
+
+### Added
+
+- **Second dataset `perpustakaan@1`** — anggota (20), buku (15), peminjaman (60), with the same
+  pedagogical anomalies: members who never borrow, books never borrowed, unreturned loans, NULL
+  cities, inactive members, heavy borrowers and cross-month dates. Two deterministic hidden fixtures
+  are schema-equivalent and content-different, generated from a pinned spec.
+- **Six library missions (p01–p06)** reusing the existing competencies (projection, NULL, INNER JOIN,
+  LEFT JOIN, aggregation/HAVING, monthly dates) in a different schema, so skill progress reflects
+  transfer rather than memorising one dataset.
+- **Dataset-aware app** — dataset registry and fixture resolver; Mission Lab seeds and checks against
+  the mission's own dataset; Missions screen groups by dataset; Skill map labels each context;
+  Home points to the second dataset.
+- **Explore dataset switcher** — per-dataset sandbox projects, so shop and library data persist
+  independently; My Work lists queries and history from both.
+- 19 new tests (content lint across two datasets, fixtures, recommendations, 3 E2E).
+
 ## [0.3.1] — 2026-12-04
 
 ### Added

@@ -1,4 +1,4 @@
-import { MISSIONS, SKILLS, missionSkills } from '../../content';
+import { MISSIONS, SHOP_DATASET_ID, SKILLS, missionSkills } from '../../content';
 import type { SkillProgress } from '../../db/schema';
 import type { MissionStatus } from '../../App';
 import { Badge } from '../components/badge';
@@ -76,6 +76,7 @@ export function SkillMap({
                               : 'border-line text-muted hover:bg-surface-2')
                         }
                       >
+                        {mission.datasetId === SHOP_DATASET_ID ? 'Toko' : 'Pustaka'} ·{' '}
                         {String(mission.order).padStart(2, '0')} · {mission.title}
                       </button>
                     );

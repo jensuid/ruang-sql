@@ -15,6 +15,12 @@ import {
   type ProjectPackage,
 } from '../../lib/projectPackage';
 
+function datasetLabel(projectId: string): string {
+  if (projectId === 'default') return 'Toko';
+  if (projectId.includes('perpustakaan')) return 'Pustaka';
+  return projectId;
+}
+
 const EVENT_LABEL: Record<string, string> = {
   mission_opened: 'Misi dibuka',
   schema_viewed: 'Schema dilihat',
@@ -48,8 +54,8 @@ export function MyWork({ onProgress }: { onProgress: () => void }) {
 
   const load = useCallback(async () => {
     if (!repo) return;
-    setQueries(await repo.listQueries());
-    setRuns(await repo.listRuns());
+    setQueries(await repo.listAllQueries());
+    setRuns(await repo.listAllRuns());
     setEvents((await repo.listEvents(12)).reverse());
   }, [repo]);
 
@@ -164,7 +170,10 @@ export function MyWork({ onProgress }: { onProgress: () => void }) {
               {queries.map((query) => (
                 <li key={query.id} className="flex items-start gap-3 px-4 py-3">
                   <div className="min-w-0 flex-1">
-                    <p className="text-[13.5px] font-medium">{query.title}</p>
+                    <p className="flex items-center gap-2 text-[13.5px] font-medium">
+                      {query.title}
+                      <Badge tone="neutral">{datasetLabel(query.projectId)}</Badge>
+                    </p>
                     <pre className="mt-1 overflow-x-auto font-mono text-[11px] text-muted">
                       {query.sql}
                     </pre>
@@ -197,6 +206,7 @@ export function MyWork({ onProgress }: { onProgress: () => void }) {
               <table className="w-full text-[12px]">
                 <thead className="bg-surface-2 text-ink-2">
                   <tr>
+                    <th className="px-3 py-1.5 text-left font-medium">Dataset</th>
                     <th className="px-3 py-1.5 text-left font-medium">Query</th>
                     <th className="px-3 py-1.5 text-left font-medium">Status</th>
                     <th className="px-3 py-1.5 text-right font-medium">Baris</th>
@@ -206,6 +216,9 @@ export function MyWork({ onProgress }: { onProgress: () => void }) {
                 <tbody>
                   {runs.map((run) => (
                     <tr key={run.id} className="border-t border-line">
+                      <td className="px-3 py-1.5">
+                        <Badge tone="neutral">{datasetLabel(run.projectId)}</Badge>
+                      </td>
                       <td className="max-w-[28rem] truncate px-3 py-1.5 font-mono text-[11px]">
                         {run.sql}
                       </td>

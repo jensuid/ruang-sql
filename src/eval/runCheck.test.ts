@@ -8,7 +8,7 @@ import { runCheck } from './runCheck';
 
 const fixtures = () => [
   { id: 'visible', seedSql: VISIBLE_SEED },
-  { id: 'hidden-a', seedSql: fixtureSeed('hidden-a', VISIBLE_SEED) },
+  { id: 'hidden-a', seedSql: fixtureSeed('toko-kecil@1', 'hidden-a') },
 ];
 
 function spec(over: Partial<CheckSpec>): CheckSpec {
