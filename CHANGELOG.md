@@ -2,6 +2,29 @@
 
 All notable changes to Ruang SQL. Format loosely follows Keep a Changelog; versions are the app's.
 
+## [0.3.0] — 2026-12-04
+
+### Added
+
+- **Offline reload (PWA)** — a same-origin service worker precaches the built shell (hashed JS/CSS
+  parsed from `index.html`) and caches runtime assets on demand. Verified by an E2E that goes offline,
+  reloads, and still runs a wasm-backed query. Cache matching ignores `Vary` (preview sends
+  `Vary: Origin`).
+- **Production CSP** — `default-src 'self'`, `script-src 'self' 'wasm-unsafe-eval'`, no third-party
+  origins; injected only in builds so Vite HMR keeps working. E2E asserts zero CSP violations while
+  compiling wasm.
+- **Web app manifest + icon** — installable shell, theme colour matching the default teal.
+- **Activity viewer in My Work** — the last 12 local events with Indonesian labels; names only,
+  never SQL text or rows.
+- **Browser matrix** — `PLAYWRIGHT_BROWSERS=chrome|firefox|webkit` and a CI matrix job, so
+  cross-browser verification is one command on a supporting host.
+- **Error boundary** — a render crash shows a recovery screen (reload / home) instead of a blank page.
+
+### Fixed
+
+- Offline reload previously served the HTML but failed the hashed JS/CSS because the cached response
+  carried `Vary: Origin`; cache lookups now ignore `Vary`.
+
 ## [0.2.0] — 2026-12-04
 
 ### Added

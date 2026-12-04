@@ -33,7 +33,9 @@ Environment: macOS (Intel), Node 24.19.0, pnpm 11.28.5, system Google Chrome.
 | Resizable panes | 2026-12-04 | `layout.spec` | drag left panel +70 px, keyboard −32 px, coach +60 px, editor +60 px, double-click resets to 300 px |
 | FR-26 package round-trip | 2026-12-04 | `project.spec` | export → reset → import → imported table queryable again (2 rows), saved query restored |
 | FR-27 recommendations | 2026-12-04 | `recommend.test` (5) + `recommend.spec` | weak/assisted/untouched ordering, independent excluded, Home list after a pass |
-| Full E2E suite | 2026-12-04 | `pnpm e2e` | **26 passed (2.7m)** (journeys, AC-03/07/08/10, a11y, perf, layout, CSV, privacy, package, recommendations) |
+| Offline reload (FR-25) | 2026-12-04 | `offline.spec` | network off → reload → mission opens → SQL returns 24 rows |
+| CSP under wasm | 2026-12-04 | `offline.spec` | zero `Refused to` / CSP console errors during a query |
+| Full E2E suite | 2026-12-04 | `pnpm e2e` | **28 passed** (journeys, AC-03/07/08/10, a11y, perf, layout, CSV, privacy, package, recommendations) |
 | Cross-browser | 2026-12-04 | `playwright install firefox` | **not verified on this host**: Chromium and Firefox builds are unsupported on macOS 13. NFR-07 is Chrome-only evidence; recorded as a limitation, not a pass |
 
 ## Notes

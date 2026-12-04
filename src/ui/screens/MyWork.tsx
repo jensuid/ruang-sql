@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AlertTriangle, FileDown, FileUp, Trash2 } from 'lucide-react';
 import { useRepository } from '../../state/repository';
-import type { QueryRun, SavedQuery } from '../../db/schema';
+import type { EventRecord, QueryRun, SavedQuery } from '../../db/schema';
 import { Badge } from '../components/badge';
 import { Button } from '../components/button';
 import { ConfirmDialog } from '../components/dialog';
@@ -15,10 +15,31 @@ import {
   type ProjectPackage,
 } from '../../lib/projectPackage';
 
+const EVENT_LABEL: Record<string, string> = {
+  mission_opened: 'Misi dibuka',
+  schema_viewed: 'Schema dilihat',
+  query_run: 'Query dijalankan',
+  query_error: 'Query error',
+  query_cancelled: 'Query dibatalkan',
+  hint_opened: 'Hint dibuka',
+  solution_opened: 'Solusi dibuka',
+  answer_checked: 'Jawaban diperiksa',
+  challenge_passed: 'Misi lulus',
+  transfer_attempted: 'Variasi dicoba',
+  transfer_passed: 'Variasi lulus',
+  query_saved: 'Query disimpan',
+  csv_imported: 'CSV diimpor',
+  csv_exported: 'CSV diekspor',
+  project_exported: 'Proyek diekspor',
+  project_imported: 'Proyek diimpor',
+  project_reset: 'Proyek direset',
+};
+
 export function MyWork({ onProgress }: { onProgress: () => void }) {
   const { repo } = useRepository();
   const [queries, setQueries] = useState<SavedQuery[]>([]);
   const [runs, setRuns] = useState<QueryRun[]>([]);
+  const [events, setEvents] = useState<EventRecord[]>([]);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [flash, setFlash] = useState<string | null>(null);
   const [pending, setPending] = useState<ProjectPackage | null>(null);
@@ -29,6 +50,7 @@ export function MyWork({ onProgress }: { onProgress: () => void }) {
     if (!repo) return;
     setQueries(await repo.listQueries());
     setRuns(await repo.listRuns());
+    setEvents((await repo.listEvents(12)).reverse());
   }, [repo]);
 
   useEffect(() => {
@@ -199,6 +221,29 @@ export function MyWork({ onProgress }: { onProgress: () => void }) {
                 </tbody>
               </table>
             </div>
+          )}
+        </section>
+
+        <section className="mt-8">
+          <div className="mb-2 flex items-end justify-between">
+            <h2 className="text-[15px] font-medium">Aktivitas lokal</h2>
+            <span className="text-[11.5px] text-muted">hanya nama event, tanpa isi query</span>
+          </div>
+          {events.length === 0 ? (
+            <Panel>
+              <p className="px-4 py-6 text-[13px] text-muted">Belum ada aktivitas tercatat.</p>
+            </Panel>
+          ) : (
+            <ul className="divide-y divide-line rounded-lg border border-line bg-surface">
+              {events.map((event, index) => (
+                <li key={`${event.at}-${index}`} className="flex items-center justify-between gap-3 px-4 py-1.5">
+                  <span className="text-[12.5px] text-ink-2">{EVENT_LABEL[event.name] ?? event.name}</span>
+                  <span className="num text-[11px] text-muted">
+                    {new Date(event.at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}
+                  </span>
+                </li>
+              ))}
+            </ul>
           )}
         </section>
 

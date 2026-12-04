@@ -31,5 +31,7 @@ Each row: `check · gate · evidence · fresh?` — `fresh?` must be `yes` (re-r
 | Resizable panels per P1 | G6 | `layout.spec` 3 tests: drag, keyboard, reset | yes |
 | FR-26 project package round-trip | G6 | `project.spec`: export → reset → import → snapshot queryable | yes |
 | FR-27 recommendations | G6 | `recommend.test` + `recommend.spec` | yes |
+| Offline reload works with the network cut | G6 | `offline.spec` (service worker, wasm query offline) | yes |
+| CSP allows wasm without violations | G6 | `offline.spec` console assertion | yes |
 
 **Verdict:** MVP acceptance criteria AC-01…AC-12 are evidenced. **G6 accepted by the human on 2026-12-04** (“sudah ok semua”); no further changes requested in that round.

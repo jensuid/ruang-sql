@@ -18,7 +18,7 @@ pnpm dev            # http://localhost:5173
 pnpm build          # typecheck + production build
 pnpm preview        # serve dist/
 pnpm test           # 103 unit tests (vitest)
-pnpm e2e            # 16 E2E: journeys, acceptance, a11y, perf, CSV, privacy
+pnpm e2e            # 28 E2E: journeys, acceptance, a11y, perf, CSV, offline, privacy
 pnpm check:contrast # WCAG AA audit of the design tokens (light + dark)
 ```
 
@@ -35,6 +35,7 @@ Toolchain rules for this repo: **pnpm** for JavaScript, **uv** for any Python (s
 | Explore Lab: free SQL, persistent sandbox, saved queries, history, CSV import/export | done |
 | Skill map, My Work, autosaved drafts, resume-last-mission | done |
 | Project package export/import + skill-based recommendations | done |
+| Offline reload (service worker), CSP, installable manifest, activity viewer | done |
 | Timeout/cancel with worker kill + recovery, output caps | done |
 | Accessibility: landmarks, live regions, keyboard shortcuts, focus rings, mobile tabs | done |
 | Offline-capable: self-hosted fonts, self-hosted wasm, zero third-party requests | done |
@@ -114,8 +115,10 @@ scripts/     uv-run Python helpers (font fetch)
   paper stays the same. All palettes are contrast-audited in both themes.
 - CSV import treats `1250,5` as text; only dot decimals are inferred as REAL. Deliberate: ambiguous
   separators are not guessed.
-- Playwright uses the installed Google Chrome (`channel: 'chrome'`) because bundled Chromium **and
-  Firefox** are not available for this macOS version. Cross-browser behaviour (Firefox/Safari) is
-  therefore unverified on this host and recorded as such in `docs/agent/FINAL-VERIFICATION.md`.
+- Playwright defaults to installed Google Chrome (`channel: 'chrome'`) because bundled Chromium and
+  Firefox are unavailable on this macOS version. Run `PLAYWRIGHT_BROWSERS=firefox pnpm e2e` (or
+  `webkit`) on a supporting host; CI already has a matrix job for both.
+- The service worker is production-only. Offline means "reload and keep using the app"; it is not a
+  background-sync PWA.
 - Storage is per browser profile. Clearing site data deletes drafts, progress, and snapshots; the UI
   says so in My Work.

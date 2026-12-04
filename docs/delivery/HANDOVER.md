@@ -53,7 +53,8 @@ Evidence index: `docs/agent/QA-EVIDENCE.md`. Release ledger: `docs/agent/FINAL-V
 ## 6. Known limits (honest)
 
 - Firefox/Safari not verified on this machine (Playwright browsers unsupported on macOS 13).
-- No service worker: "offline" means no CDN dependency and no third-party requests, not full PWA.
+- Offline reload works via a same-origin service worker (production build only); background sync is
+  not implemented.
 - Storage is per browser profile; clearing site data deletes drafts/progress/snapshots (the UI says so).
 - Telemetry records locally but there is no viewer.
 - Cloud sync, AI tutor and dataset marketplace remain out of scope (spec §3.5).
@@ -67,5 +68,5 @@ Evidence index: `docs/agent/QA-EVIDENCE.md`. Release ledger: `docs/agent/FINAL-V
 
 ## 8. Release
 
-- Version: `0.2.0` (`package.json`), tags `v0.1.0` + `v0.2.0`.
+- Version: `0.3.0` (`package.json`), tags `v0.1.0` … `v0.3.0`.
 - Accepted by the human on 2026-12-04 (G6), recorded in `docs/agent/UX-APPROVALS.md`.
