@@ -17,7 +17,7 @@ export interface EvalSpec {
   state?:
     | { kind: 'table'; tables: string[] }
     | { kind: 'schema' }
-    | { kind: 'plan'; mustContain: string[] };
+    | { kind: 'plan'; mustContain: string[]; probeSql: string };
 }
 
 export interface MissionPrediction {

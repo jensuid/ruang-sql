@@ -3,7 +3,6 @@ import {
   DB_NAME,
   openRuangDb,
   type Attempt,
-  type AttemptStatus,
   type EventName,
   type EventRecord,
   type Project,
@@ -119,6 +118,10 @@ export class Repository {
 
   async listAttempts(missionId: string): Promise<Attempt[]> {
     return this.db.getAllFromIndex('attempts', 'by-mission', missionId);
+  }
+
+  async listAllAttempts(): Promise<Attempt[]> {
+    return this.db.getAll('attempts');
   }
 
   /* --------------------------- skill progress --------------------------- */

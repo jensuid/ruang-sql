@@ -1,0 +1,67 @@
+import { useEffect, useState } from 'react';
+import { RuntimeError, SqlWorkerClient } from '../runtime/client';
+import type { Seed, TableInfo } from '../runtime/protocol';
+
+type Status = 'idle' | 'loading' | 'ready' | 'error';
+
+export interface WorkerState {
+  client: SqlWorkerClient | null;
+  tables: TableInfo[];
+  status: Status;
+  error: string | null;
+  timeout: boolean;
+}
+
+/** Create a worker for one context (mission sandbox or explore project). */
+export function useSqlWorker(seed: Seed | null): WorkerState {
+  const [state, setState] = useState<WorkerState>({
+    client: null,
+    tables: [],
+    status: 'idle',
+    error: null,
+    timeout: false,
+  });
+  const seedKey = seed ? (seed.kind === 'bytes' ? `bytes:${seed.bytes.length}` : `sql:${seed.sql.length}`) : 'none';
+
+  useEffect(() => {
+    if (!seed) return;
+    let cancelled = false;
+    let created: SqlWorkerClient | null = null;
+    setState((prev) => ({ ...prev, status: 'loading', error: null, timeout: false }));
+
+    SqlWorkerClient.create(seed)
+      .then((client) => {
+        if (cancelled) {
+          client.dispose();
+          return;
+        }
+        created = client;
+        setState({
+          client,
+          tables: client.tables,
+          status: 'ready',
+          error: null,
+          timeout: false,
+        });
+      })
+      .catch((error: unknown) => {
+        if (cancelled) return;
+        const message = error instanceof Error ? error.message : String(error);
+        setState({
+          client: null,
+          tables: [],
+          status: 'error',
+          error: message,
+          timeout: error instanceof RuntimeError && error.code === 'TIMEOUT',
+        });
+      });
+
+    return () => {
+      cancelled = true;
+      created?.dispose();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seedKey]);
+
+  return state;
+}
