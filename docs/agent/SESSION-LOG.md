@@ -13,4 +13,5 @@
 | 2026-12-04 | QA a11y/perf | `af094f1` | Contrast fixes, keyboard-only + markup tests, perf budgets |
 | 2026-12-04 | Design rev 2 | `9339b6e` | Plus Jakarta Sans, 4 palettes, captioned table, resizable panes |
 | 2026-12-04 | Design rev 3 | `f44daa3` | 176 px rail, shrink-safe coach, display family unified |
-| 2026-12-04 | Acceptance | _(this commit)_ | G5/G6 accepted — “sudah ok semua” |
+| 2026-12-04 | Acceptance | `4748a1c` | G5/G6 accepted — “sudah ok semua” |
+| 2026-12-04 | Delivery (P13) | _(this commit)_ | CHANGELOG, handover pack, CI workflow, tag v0.1.0 |

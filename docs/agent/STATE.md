@@ -47,8 +47,14 @@ Final gate evidence: `pnpm typecheck` 0 · `pnpm test` 103/103 · `pnpm build` 0
 All intake questions resolved or defaulted. `SC-01` (NFR measurement recipes) and `SC-02`
 (fixture scope wording) remain **proposals** in SPEC-CHANGE.md; neither blocks MVP.
 
+## Delivery
+
+- `CHANGELOG.md` (0.1.0), `docs/delivery/HANDOVER.md`, `.github/workflows/ci.yml`.
+- Git tag `v0.1.0` created after the acceptance commit.
+
 ## Next
 
-1. Human G6 review of the running app + screenshots.
-2. Optional P2 items (project export/import, recommendations) — parking lot.
-3. Address SC-01/SC-02 if the human accepts the proposed wording.
+1. Add a git remote and push — CI (typecheck/test/build/contrast/E2E) runs unchanged.
+2. Cross-browser E2E (Firefox/WebKit) on a host that supports those browsers.
+3. Optional P2: FR-26 project export/import, FR-27 recommendations.
+4. Decide SC-01/SC-02 (spec owner).
