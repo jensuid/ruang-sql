@@ -1,5 +1,7 @@
 # Ruang SQL — Interactive Learning Lab
 
+**Live:** https://jensuid.github.io/ruang-sql/ · **Repo:** https://github.com/jensuid/ruang-sql
+
 A mission-first SQL learning lab for the browser. Learners investigate a small shop dataset with
 real SQL (SQLite compiled to WebAssembly), get layered feedback, request hints, and build a skill
 profile. No account, no backend, no data leaves the device.

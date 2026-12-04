@@ -4,6 +4,9 @@ Handover pack for the accepted MVP. Everything here is reproducible from a clean
 
 ## 1. What this is
 
+**Live:** https://jensuid.github.io/ruang-sql/
+**Repo:** https://github.com/jensuid/ruang-sql
+
 A browser-only, local-first SQL learning lab built from the product specification in
 `docs/spec/` with the AIF/spec2app framework. No backend, no account, no analytics network calls.
 

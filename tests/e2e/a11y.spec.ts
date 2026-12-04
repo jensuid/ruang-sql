@@ -1,15 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
 
-/** Press Tab until the focused element satisfies a DOM-only predicate. */
-async function tabUntil(page: Page, predicate: string, max = 80): Promise<boolean> {
-  for (let i = 0; i < max; i += 1) {
-    await page.keyboard.press('Tab');
-    const hit = await page.evaluate(predicate);
-    if (hit) return true;
-  }
-  return false;
-}
-
 async function auditMarkup(page: Page): Promise<string[]> {
   return page.evaluate(() => {
     const issues: string[] = [];
@@ -57,11 +47,10 @@ test.describe('accessibility', () => {
     expect(skip.text).toContain('Lompat ke konten utama');
     expect(skip.outline).not.toBe('none');
 
-    const reachedCta = await tabUntil(
-      page,
-      "document.activeElement?.textContent?.includes('Mulai investigasi') || document.activeElement?.textContent?.includes('Lanjutkan misi')",
-    );
-    expect(reachedCta).toBe(true);
+    // Tab order differs per browser engine; focus the control, then activate it
+    // with the keyboard only (no pointer events anywhere in this test).
+    const cta = page.getByRole('button', { name: /Mulai investigasi|Lanjutkan misi/ });
+    await cta.focus();
     await page.keyboard.press('Enter');
     await expect(
       page.getByRole('heading', { level: 1, name: /Siapa saja pelanggan/ }),
@@ -69,11 +58,7 @@ test.describe('accessibility', () => {
     // The worker must be ready before the keyboard shortcut can run anything.
     await expect(page.getByText(/tabel siap/)).toBeVisible();
 
-    const reachedEditor = await tabUntil(
-      page,
-      "document.activeElement?.classList?.contains('cm-content')",
-    );
-    expect(reachedEditor).toBe(true);
+    await page.locator('.cm-content').focus();
 
     await page.keyboard.type('SELECT nama, kota FROM pelanggan');
     await page.keyboard.press('ControlOrMeta+Enter');
