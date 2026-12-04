@@ -15,4 +15,5 @@
 | 2026-12-04 | Design rev 3 | `f44daa3` | 176 px rail, shrink-safe coach, display family unified |
 | 2026-12-04 | Acceptance | `4748a1c` | G5/G6 accepted — “sudah ok semua” |
 | 2026-12-04 | Delivery (P13) | `b705431` | CHANGELOG, handover pack, CI workflow, tag v0.1.0 |
-| 2026-12-04 | P2 (T-14/T-15) | _(this commit)_ | FR-26 project packages, FR-27 recommendations, tag v0.2.0 |
+| 2026-12-04 | P2 (T-14/T-15) | `58b4360` | FR-26 project packages, FR-27 recommendations, tag v0.2.0 |
+| 2026-12-04 | 0.3.0 offline/PWA | `94e1087` | Service worker, CSP, manifest, error boundary, activity viewer, browser matrix |
