@@ -1,7 +1,8 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
-import { BookOpen, Compass, FolderOpen, LayoutGrid, Moon, Sun, Target } from 'lucide-react';
+import { BookOpen, Check, Compass, FolderOpen, LayoutGrid, Moon, Palette, Sun, Target } from 'lucide-react';
 import { RepositoryProvider, useRepository } from './state/repository';
 import { useTheme } from './state/theme';
+import { PALETTES, usePalette } from './state/palette';
 import { MISSIONS, getMission } from './content';
 import type { Attempt, SkillProgress } from './db/schema';
 import { Home } from './ui/screens/Home';
@@ -50,6 +51,8 @@ export function App() {
 function Shell() {
   const { repo, storageError } = useRepository();
   const theme = useTheme();
+  const { palette, setPalette } = usePalette();
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const [view, setView] = useState<View>('home');
   const [missionId, setMissionId] = useState<string>('m01');
   const [attempts, setAttempts] = useState<Attempt[]>([]);
@@ -71,6 +74,23 @@ function Shell() {
   useEffect(() => {
     void refresh();
   }, [refresh, view]);
+
+  useEffect(() => {
+    if (!paletteOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setPaletteOpen(false);
+    };
+    const onClick = (event: MouseEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (!target?.closest('[data-palette-picker]')) setPaletteOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('click', onClick);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('click', onClick);
+    };
+  }, [paletteOpen]);
 
   const openMission = useCallback(
     (id: string) => {
@@ -150,6 +170,52 @@ function Shell() {
             <span className="size-1.5 rounded-full bg-ok" aria-hidden />
             SQLite · lokal
           </span>
+          <div className="relative" data-palette-picker>
+            <button
+              type="button"
+              onClick={() => setPaletteOpen((open) => !open)}
+              aria-label="Ganti warna aksen"
+              aria-haspopup="dialog"
+              aria-expanded={paletteOpen}
+              className="grid size-9 place-items-center rounded-md border border-line text-ink-2 hover:bg-surface-2"
+            >
+              <Palette className="size-4" />
+            </button>
+            {paletteOpen && (
+              <div
+                role="dialog"
+                aria-label="Pilih warna aksen"
+                className="absolute right-0 top-11 z-50 w-64 rounded-lg border border-line bg-surface p-2 shadow-float"
+              >
+                <p className="label-caps px-2 pb-1 pt-0.5">Warna aksen</p>
+                {PALETTES.map((entry) => (
+                  <button
+                    key={entry.id}
+                    type="button"
+                    aria-pressed={palette === entry.id}
+                    onClick={() => {
+                      setPalette(entry.id);
+                      setPaletteOpen(false);
+                    }}
+                    className="flex w-full items-center gap-3 rounded-md px-2 py-1.5 text-left hover:bg-surface-2"
+                  >
+                    <span
+                      className="size-5 shrink-0 rounded-full border border-line"
+                      style={{
+                        background: theme.resolved === 'dark' ? entry.swatchDark : entry.swatch,
+                      }}
+                      aria-hidden
+                    />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[13px] font-medium">{entry.label}</span>
+                      <span className="block truncate text-[11px] text-muted">{entry.note}</span>
+                    </span>
+                    {palette === entry.id && <Check className="size-3.5 text-accent" aria-hidden />}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
           <button
             type="button"
             onClick={theme.toggle}

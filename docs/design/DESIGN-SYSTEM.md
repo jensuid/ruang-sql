@@ -2,17 +2,36 @@
 
 Approved direction (Q-04, 2026-12-04). Tokens: `docs/contracts/DESIGN-TOKENS.md` (frozen).
 
+_Revision 2 (2026-12-04): fonts, palette system, resizable panes and a captioned table surface
+were changed after the first evaluation (E1–E3)._
+
 ## Idea
 
 A quiet analyst's desk, not a classroom and not a terminal. Warm paper, precise hairlines, one rust
 accent that marks the single next action. The data is the loudest thing on screen; the interface
 steps back. Editorial serif titles give the product a point of view; the dense sans UI keeps it fast.
 
+## Type
+
+- **UI:** Plus Jakarta Sans 400–700. Body 15 px / 1.55 at weight 420; labels 11 px caps at 600.
+- **Display:** Fraunces 400–700 with optical sizing, weight 600, tracking −0.02 em.
+- **Code:** JetBrains Mono 400–600.
+- The first version used Inter + Instrument Serif; at 13–15 px Inter read too thin and Instrument
+  Serif had no weight axis. Both are replaced, not just recoloured.
+
+## Colour
+
+Warm paper and ink stay fixed; the accent is a choice of four palettes (teal, indigo, plum,
+forest) with dark variants, switchable in the header and verified for WCAG AA. Orange was removed
+as the default.
+
 ## Layout
 
 **Desktop (≥1180 px)** — slim left rail (232 px, icon + label), content column, 56 px header.
-Mission Lab: left panel 320 px (brief + schema), centre flexible (editor + results),
-right panel 344 px (coach). Both side panels are collapsible; the progress strip is 40 px at the bottom.
+Mission Lab: left panel (brief + schema, default 300 px), centre (editor + results), right panel
+(coach, default 332 px). All three boundaries are **draggable and keyboard-operable**: left/right
+change panel width, the centre divider changes editor-vs-result height. Sizes persist per browser;
+double-click restores defaults; each divider is a labelled `role="separator"` with arrow-key support.
 
 **Tablet (900–1180)** — rail collapses to 64 px icons; coach panel becomes an overlay drawer.
 
@@ -24,7 +43,11 @@ header and sticky first column.
 
 - Panels: `--surface` on `--paper`, 1 px `--line` border, `--radius-lg`, no heavy shadow.
 - Section headers inside panels: 11 px uppercase, `--muted`, `0.08em` tracking.
-- Table rows: 34 px, alternating zebra via `--surface-2` at 50 % opacity; sticky header; numeric right-aligned.
+- Result table lives in its own captioned card: raised header band, 2 px column rule, sticky header,
+  zebra rows, numeric right-aligned. The caption states rows · columns · duration so the table area
+  reads as a distinct surface rather than a flat grid.
+- Schema tables are cards too: mono table name + row-count badge in the header band, type pills per
+  column, key/relation icons.
 - Editor: 14 px mono, 1.7 line-height, current-line highlight, `--surface` background.
 - Result badges: row count, duration, “dipotong” (truncated) — mono, `--muted`.
 

@@ -77,7 +77,10 @@ main thread (React 19 + Tailwind 4)
   snapshot — the UI never freezes.
 - **Isolation:** checks always run on clones; mission SQL can never damage the seed fixture.
 - **Caps:** 500 rows / 2 MB enforced in the worker before anything reaches React.
-- **Persistence:** IndexedDB for everything durable; localStorage only for the theme.
+- **Persistence:** IndexedDB for everything durable; localStorage only for the theme, accent
+  palette, and panel sizes.
+- **Layout:** the Mission Lab's three panels and the editor/result split are draggable and
+  keyboard-resizable (`role="separator"`, arrow keys, double-click to reset).
 
 Contracts are frozen in `docs/contracts/` (worker protocol, evaluator, data schema, mission schema,
 error taxonomy, design tokens). Architecture notes: `docs/architecture/ARCHITECTURE.md`.
@@ -106,6 +109,8 @@ scripts/     uv-run Python helpers (font fetch)
 ## Notes and limits
 
 - SQL dialect is SQLite; `strftime`, `PRAGMA`, `EXPLAIN QUERY PLAN` are taught deliberately.
+- Four accent palettes (teal, indigo, plum, forest) — pick one from the header; the neutral warm
+  paper stays the same. All palettes are contrast-audited in both themes.
 - CSV import treats `1250,5` as text; only dot decimals are inferred as REAL. Deliberate: ambiguous
   separators are not guessed.
 - Playwright uses the installed Google Chrome (`channel: 'chrome'`) because bundled Chromium **and

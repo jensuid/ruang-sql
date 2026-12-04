@@ -1,5 +1,5 @@
 Downloaded from Google Fonts (latin subset). Licence: SIL OFL 1.1.
-Inter normal 400-600 -> Inter-normal-400-600.woff2 (37496 B)
-Instrument Serif italic 400 -> InstrumentSerif-italic-400.woff2 (15684 B)
-Instrument Serif normal 400 -> InstrumentSerif-normal-400.woff2 (15040 B)
+Plus Jakarta Sans normal 400-700 -> PlusJakartaSans-normal-400-700.woff2 (27272 B)
+Fraunces italic 400-700 -> Fraunces-italic-400-700.woff2 (81704 B)
+Fraunces normal 400-700 -> Fraunces-normal-400-700.woff2 (67388 B)
 JetBrains Mono normal 400-600 -> JetBrainsMono-normal-400-600.woff2 (31340 B)

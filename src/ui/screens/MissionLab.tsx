@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -25,10 +25,20 @@ import { StatusAnnouncer } from '../components/status-announcer';
 import { SchemaExplorer } from '../data/SchemaExplorer';
 import { ResultMeta, ResultTable } from '../data/ResultTable';
 import { SqlEditor, type SqlEditorHandle } from '../editor/SqlEditor';
+import { ResizeHandle } from '../layout/ResizeHandle';
 import { cn } from '../../lib/cn';
 import { formatDuration } from '../../lib/format';
 
 type MobileTab = 'data' | 'sql' | 'coach';
+
+const DEFAULT_LEFT = 300;
+const DEFAULT_RIGHT = 332;
+const DEFAULT_SPLIT = 46;
+
+function storedSize(key: string, fallback: number, min: number, max: number): number {
+  const raw = Number(localStorage.getItem(key));
+  return Number.isFinite(raw) && raw > 0 ? Math.min(max, Math.max(min, raw)) : fallback;
+}
 
 export function MissionLab({
   missionId,
@@ -58,6 +68,15 @@ export function MissionLab({
   const [passedHere, setPassedHere] = useState(false);
   const [announcement, setAnnouncement] = useState('');
   const [mobileTab, setMobileTab] = useState<MobileTab>('sql');
+  const [leftWidth, setLeftWidth] = useState(() =>
+    storedSize('ui.leftW', DEFAULT_LEFT, 240, 460),
+  );
+  const [rightWidth, setRightWidth] = useState(() =>
+    storedSize('ui.rightW', DEFAULT_RIGHT, 264, 480),
+  );
+  const [editorSplit, setEditorSplit] = useState(() =>
+    storedSize('ui.editorSplit', DEFAULT_SPLIT, 20, 78),
+  );
   const [panelTab, setPanelTab] = useState<'brief' | 'data'>('brief');
   const [prediction, setPrediction] = useState<string | null>(null);
   const [quizChoice, setQuizChoice] = useState<number | null>(null);
@@ -99,6 +118,16 @@ export function MissionLab({
     if (!draftLoaded || !autosaver.current) return;
     autosaver.current.save(missionId, sql);
   }, [sql, missionId, draftLoaded]);
+
+  useEffect(() => {
+    localStorage.setItem('ui.leftW', String(leftWidth));
+  }, [leftWidth]);
+  useEffect(() => {
+    localStorage.setItem('ui.rightW', String(rightWidth));
+  }, [rightWidth]);
+  useEffect(() => {
+    localStorage.setItem('ui.editorSplit', String(editorSplit));
+  }, [editorSplit]);
 
   const schema = useMemo(() => {
     const map: Record<string, string[]> = {};
@@ -302,11 +331,12 @@ export function MissionLab({
         ))}
       </div>
 
-      <div className="grid min-h-0 flex-1 gap-2 p-3 lg:grid-cols-[minmax(260px,320px)_minmax(0,1fr)_minmax(288px,344px)]">
+      <div className="flex min-h-0 flex-1 p-2">
         {/* left: mission & data */}
         <div
+          style={{ '--left-pane': `${leftWidth}px` } as CSSProperties}
           className={cn(
-            'min-h-0 flex-col gap-2',
+            'min-h-0 w-full shrink-0 flex-col gap-2 pr-2 lg:w-[var(--left-pane)]',
             mobileTab === 'data' ? 'flex' : 'hidden lg:flex',
           )}
         >
@@ -355,8 +385,23 @@ export function MissionLab({
           </Panel>
         </div>
 
+        <ResizeHandle
+          orientation="vertical"
+          value={leftWidth}
+          min={240}
+          max={460}
+          defaultValue={DEFAULT_LEFT}
+          onChange={setLeftWidth}
+          label="Lebar panel data"
+        />
+
         {/* centre: editor + results */}
-        <div className={cn('min-h-0 flex-col gap-2', mobileTab === 'sql' ? 'flex' : 'hidden lg:flex')}>
+        <div
+          className={cn(
+            'min-h-0 min-w-0 flex-1 flex-col gap-2',
+            mobileTab === 'sql' ? 'flex' : 'hidden lg:flex',
+          )}
+        >
           <Panel className="min-h-0 flex-1" bodyClassName="flex min-h-0 flex-col">
             <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-line px-2 py-1.5">
               <Button
@@ -399,7 +444,10 @@ export function MissionLab({
               </span>
             </div>
 
-            <div className="min-h-[160px] flex-1 overflow-hidden">
+            <div
+              className="min-h-[120px] overflow-hidden"
+              style={{ flex: `0 0 ${editorSplit}%` }}
+            >
               <SqlEditor
                 ref={editor}
                 value={sql}
@@ -410,6 +458,17 @@ export function MissionLab({
                 label={`Editor SQL misi ${mission.order}`}
               />
             </div>
+
+            <ResizeHandle
+              orientation="horizontal"
+              value={editorSplit}
+              min={20}
+              max={78}
+              defaultValue={DEFAULT_SPLIT}
+              onChange={setEditorSplit}
+              label="Tinggi editor SQL"
+              className="mx-1"
+            />
 
             <div className="flex shrink-0 items-center justify-between gap-2 border-y border-line bg-surface-2/60 px-2 py-1">
               <div className="flex items-center gap-2 text-[11.5px] text-ink-2">
@@ -464,8 +523,25 @@ export function MissionLab({
           )}
         </div>
 
+        <ResizeHandle
+          orientation="vertical"
+          value={rightWidth}
+          min={264}
+          max={480}
+          defaultValue={DEFAULT_RIGHT}
+          onChange={setRightWidth}
+          invert={-1}
+          label="Lebar panel coach"
+        />
+
         {/* right: coach */}
-        <div className={cn('min-h-0 flex-col gap-2', mobileTab === 'coach' ? 'flex' : 'hidden lg:flex')}>
+        <div
+          style={{ '--right-pane': `${rightWidth}px` } as CSSProperties}
+          className={cn(
+            'min-h-0 w-full shrink-0 flex-col gap-2 lg:w-[var(--right-pane)]',
+            mobileTab === 'coach' ? 'flex' : 'hidden lg:flex',
+          )}
+        >
           <Panel eyebrow="Coach" title="Konsep & bantuan" className="min-h-0 flex-1">
             <div className="space-y-4 px-3 py-3">
               {mission.prediction && !result && (

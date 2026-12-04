@@ -2,7 +2,7 @@
 
 **Project:** `ruang-sql` (working title: Ruang SQL — Interactive Learning Lab)
 **Mode:** INJECTION (sequential, single integrator)
-**Phase:** Implementation complete (MVP + P1 data workflow) — **G6 review pending**
+**Phase:** Design revision 2 complete (E1–E3 + P1 resize) — **G6 review pending**
 **Updated:** 2026-12-04
 
 ## Pins (SHA-256)
@@ -40,7 +40,7 @@ Evidence recorded at intake; plan approved under the autonomy grant (D-08).
 | 2026-12-04 | _(this commit)_ | T-10…T-13 CSV, prediction/quiz, QA, docs |
 
 Final gate evidence: `pnpm typecheck` 0 · `pnpm test` 103/103 · `pnpm build` 0 ·
-`pnpm e2e` 16/16 · `pnpm check:contrast` ALL PASS · zero third-party requests.
+`pnpm e2e` 21/21 · `pnpm check:contrast` ALL PASS (4 palettes × 2 themes) · zero third-party requests.
 
 ## Open questions
 

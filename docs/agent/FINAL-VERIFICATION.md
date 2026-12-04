@@ -25,5 +25,9 @@ Each row: `check · gate · evidence · fresh?` — `fresh?` must be `yes` (re-r
 | Performance budgets with numbers | G6 | `perf.spec` logs: run 150–479 ms, home 1.5–2.0 s, cold 3.7–5.5 s, cap 500 rows | yes |
 | No CDN asset URLs in the bundle | G6 | dist scan → only namespace/doc URLs | yes |
 | Cross-browser (Firefox/Safari) | G6 | **not verified** — Playwright browsers unsupported on macOS 13 | partial |
+| Type direction changed per E1 (sturdier faces) | G6 | Plus Jakarta Sans + Fraunces; frames regenerated | yes |
+| Accent palette system per E2, no orange default | G6 | 4 palettes × light/dark, contrast audit ALL PASS | yes |
+| Table surface identity per E3 | G6 | captioned result card + schema table cards; frames | yes |
+| Resizable panels per P1 | G6 | `layout.spec` 3 tests: drag, keyboard, reset | yes |
 
 **Verdict:** MVP acceptance criteria AC-01…AC-12 are evidenced. Release decision is the human's (G6).

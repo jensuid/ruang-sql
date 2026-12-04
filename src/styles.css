@@ -4,25 +4,27 @@
 
 /* ---------- self-hosted fonts (SIL OFL 1.1, latin subset) ---------- */
 @font-face {
-  font-family: "Inter";
-  src: url("./assets/fonts/Inter-normal-400-600.woff2") format("woff2");
-  font-weight: 400 600;
+  font-family: "Plus Jakarta Sans";
+  src: url("./assets/fonts/PlusJakartaSans-normal-400-700.woff2") format("woff2");
+  font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Instrument Serif";
-  src: url("./assets/fonts/InstrumentSerif-normal-400.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "Fraunces";
+  src: url("./assets/fonts/Fraunces-normal-400-700.woff2") format("woff2");
+  font-weight: 400 700;
   font-style: normal;
   font-display: swap;
+  font-optical-sizing: auto;
 }
 @font-face {
-  font-family: "Instrument Serif";
-  src: url("./assets/fonts/InstrumentSerif-italic-400.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "Fraunces";
+  src: url("./assets/fonts/Fraunces-italic-400-700.woff2") format("woff2");
+  font-weight: 400 700;
   font-style: italic;
   font-display: swap;
+  font-optical-sizing: auto;
 }
 @font-face {
   font-family: "JetBrains Mono";
@@ -45,10 +47,10 @@
   --line-2: #d3c2ac;
   /* 3:1 boundary for form controls and secondary buttons (WCAG 1.4.11) */
   --control-line: #a08b70;
-  --accent: #b4441c;
-  --accent-2: #8f3515;
-  --accent-ink: #fff7f1;
-  --accent-soft: #f7e3d6;
+  --accent: #0f6b5f;
+  --accent-2: #0b5449;
+  --accent-ink: #f3fbf8;
+  --accent-soft: #dcede8;
   --ok: #2e6b4f;
   --ok-soft: #e3f0e8;
   --warn: #8f5c0d;
@@ -80,10 +82,10 @@
   --line: #332b24;
   --line-2: #4b3e33;
   --control-line: #7c6a57;
-  --accent: #e8763f;
-  --accent-2: #f08e5c;
-  --accent-ink: #1b1109;
-  --accent-soft: #3a2418;
+  --accent: #57b7a5;
+  --accent-2: #79cbbb;
+  --accent-ink: #08211c;
+  --accent-soft: #12332d;
   --ok: #7fbe99;
   --ok-soft: #1c2a22;
   --warn: #dba55c;
@@ -94,6 +96,58 @@
   --info-soft: #17262c;
   --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
   --shadow-2: 0 8px 24px -12px rgb(0 0 0 / 0.6);
+}
+
+
+/* ---------- palettes (accent only; neutrals stay warm) ---------- */
+[data-palette="teal"] {
+  --accent: #0f6b5f;
+  --accent-2: #0b5449;
+  --accent-ink: #f3fbf8;
+  --accent-soft: #dcede8;
+}
+[data-palette="indigo"] {
+  --accent: #33458c;
+  --accent-2: #26346e;
+  --accent-ink: #f4f6ff;
+  --accent-soft: #e2e6f7;
+}
+[data-palette="plum"] {
+  --accent: #7a2e4d;
+  --accent-2: #5f223b;
+  --accent-ink: #fff4f9;
+  --accent-soft: #f4e1e9;
+}
+[data-palette="forest"] {
+  --accent: #47601f;
+  --accent-2: #374b17;
+  --accent-ink: #f7fbee;
+  --accent-soft: #e6eed7;
+}
+
+[data-theme="dark"][data-palette="teal"] {
+  --accent: #57b7a5;
+  --accent-2: #79cbbb;
+  --accent-ink: #08211c;
+  --accent-soft: #12332d;
+}
+[data-theme="dark"][data-palette="indigo"] {
+  --accent: #8fa2e8;
+  --accent-2: #a9b8f0;
+  --accent-ink: #11162b;
+  --accent-soft: #1e2440;
+}
+[data-theme="dark"][data-palette="plum"] {
+  --accent: #d98baf;
+  --accent-2: #e3a6c2;
+  --accent-ink: #240d18;
+  --accent-soft: #331722;
+}
+[data-theme="dark"][data-palette="forest"] {
+  --accent: #a6c46a;
+  --accent-2: #b9d383;
+  --accent-ink: #131a08;
+  --accent-soft: #222d12;
 }
 
 /* ---------- tailwind theme mapping ---------- */
@@ -121,8 +175,8 @@
   --color-info: var(--info);
   --color-info-soft: var(--info-soft);
 
-  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --radius-sm: 4px;
@@ -146,6 +200,7 @@
     color: var(--ink);
     font-family: var(--font-sans);
     font-size: 15px;
+    font-weight: 420;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -162,6 +217,11 @@
   h2,
   h3 {
     text-wrap: balance;
+  }
+  .font-display {
+    font-weight: 600;
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
   }
   p {
     text-wrap: pretty;
@@ -195,7 +255,7 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 @utility num {

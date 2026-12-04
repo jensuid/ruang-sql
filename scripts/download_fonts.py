@@ -21,8 +21,11 @@ UA = (
 )
 
 FAMILIES = [
-    ("Inter", "Inter:wght@400..600", "Inter"),
-    ("Instrument Serif", "Instrument+Serif:ital@0;1", "InstrumentSerif"),
+    # Sturdier, wider UI face: Plus Jakarta Sans is a humanist geometric with a
+    # generous x-height, which reads better than Inter at 13–15 px on warm paper.
+    ("Plus Jakarta Sans", "Plus+Jakarta+Sans:wght@400..700", "PlusJakartaSans"),
+    # Display serif with real weight and optical size, so headlines are not hairline.
+    ("Fraunces", "Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700", "Fraunces"),
     ("JetBrains Mono", "JetBrains+Mono:wght@400..600", "JetBrainsMono"),
 ]
 

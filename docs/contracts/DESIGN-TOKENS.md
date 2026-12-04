@@ -1,4 +1,10 @@
-# CONTRACT — DESIGN TOKENS v1.1 (frozen)
+# CONTRACT — DESIGN TOKENS v1.2 (frozen)
+
+**Changelog v1.2 (2026-12-04, eval E1–E3):** UI face Inter → **Plus Jakarta Sans** (400–700, wider
+x-height, sturdier at 13–15 px); display Instrument Serif → **Fraunces** (variable 400–700 + optical
+size) so headlines carry weight instead of hairlines; body weight 420, display 600, labels 600.
+Accent is now a **palette system** — teal (default), indigo, plum, forest, each with a dark-mode
+variant; orange is no longer the default. All palettes pass WCAG AA (see `pnpm check:contrast`).
 
 **Changelog v1.1 (2026-12-04):** measured WCAG contrast and corrected two text tokens plus added a
 control-boundary token. `--muted` light `#7C6F62 → #736658` (4.83:1 on `--surface-2`),
@@ -60,15 +66,28 @@ on `:root`; Tailwind v4 maps them via `@theme` so utilities stay semantic.
 
 | Token | Value |
 |---|---|
-| `--font-display` | `"Instrument Serif", ui-serif, Georgia, serif` |
-| `--font-sans` | `"Inter", ui-sans-serif, system-ui, -apple-system, sans-serif` |
+| `--font-display` | `"Fraunces", ui-serif, Georgia, serif` |
+| `--font-sans` | `"Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif` |
 | `--font-mono` | `"JetBrains Mono", ui-monospace, SFMono-Regular, monospace` |
 | sizes | `12 / 13 / 15 / 16 / 18 / 22 / 28 / 38 / 50` px (`--text-xs … --text-4xl`) |
 | line-heights | tight `1.05` (display), snug `1.25`, normal `1.55`, relaxed `1.7` |
 | tracking | display `-0.02em`, caps labels `0.08em` |
+| weights | body `420`, UI medium `500`, labels/display `600` (variable fonts) |
 
 Rules: display type only for screen titles and the home hero; never inside tables or panels. UI text
 never below 12 px; body copy 15–16 px. Numeric table cells use `--font-mono` with `tabular-nums`.
+
+## Palette system (accent only)
+
+| Palette | Light accent | Dark accent | Note |
+|---|---|---|---|
+| `teal` (default) | `#0F6B5F` | `#57B7A5` | calm, tool-like |
+| `indigo` | `#33458C` | `#8FA2E8` | formal, high contrast |
+| `plum` | `#7A2E4D` | `#D98BAF` | warm, editorial |
+| `forest` | `#47601F` | `#A6C46A` | grounded, low glare |
+
+Selected via `data-palette` on `<html>`; persisted in localStorage (`palette`). The picker lives in
+the header. Neutral tokens (`--paper`, `--ink`, `--line`, status colours) never change per palette.
 
 ## Space, radius, elevation, motion
 

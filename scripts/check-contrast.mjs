@@ -32,6 +32,8 @@ function ratio(a, b) {
   return (light + 0.05) / (dark + 0.05);
 }
 
+const PALETTES = ['teal', 'indigo', 'plum', 'forest'];
+
 const PAIRS = [
   ['ink', 'paper', 4.5],
   ['ink-2', 'paper', 4.5],
@@ -44,6 +46,8 @@ const PAIRS = [
   ['accent', 'surface', 4.5],
   ['accent', 'paper', 4.5],
   ['accent-ink', 'accent', 4.5],
+  ['accent-ink', 'accent-2', 4.5],
+  ['accent', 'accent-soft', 4.5],
   ['ok', 'ok-soft', 4.5],
   ['warn', 'warn-soft', 4.5],
   ['err', 'err-soft', 4.5],
@@ -53,11 +57,20 @@ const PAIRS = [
 ];
 
 let failures = 0;
-for (const [name, selector] of [
-  ['light', ':root'],
-  ['dark', '[data-theme="dark"]'],
-]) {
-  const theme = tokens(selector);
+const sets = [{ name: 'light', selector: ':root', palette: '' }, { name: 'dark', selector: '[data-theme="dark"]', palette: '' }];
+for (const palette of PALETTES) {
+  sets.push({ name: `light/${palette}`, selector: ':root', palette });
+  sets.push({ name: `dark/${palette}`, selector: '[data-theme="dark"]', palette });
+}
+
+for (const { name, selector, palette: paletteName } of sets) {
+  const theme = { ...tokens(selector) };
+  if (paletteName) {
+    Object.assign(theme, tokens(`[data-palette="${paletteName}"]`));
+    if (selector.includes('dark')) {
+      Object.assign(theme, tokens(`[data-theme="dark"][data-palette="${paletteName}"]`));
+    }
+  }
   console.log(`\n${name}`);
   for (const [fg, bg, min] of PAIRS) {
     if (!theme[fg] || !theme[bg]) {
