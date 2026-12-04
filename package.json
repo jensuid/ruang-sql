@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "check:contrast": "node scripts/check-contrast.mjs"
   },
   "dependencies": {
     "@codemirror/autocomplete": "6.20.4",

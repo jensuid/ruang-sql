@@ -1,4 +1,10 @@
-# CONTRACT — DESIGN TOKENS v1 (frozen)
+# CONTRACT — DESIGN TOKENS v1.1 (frozen)
+
+**Changelog v1.1 (2026-12-04):** measured WCAG contrast and corrected two text tokens plus added a
+control-boundary token. `--muted` light `#7C6F62 → #736658` (4.83:1 on `--surface-2`),
+`--warn` light `#9A6410 → #8F5C0D` (4.81:1 on `--warn-soft`), new `--control-line`
+(light `#A08B70`, dark `#7C6A57`) at ≥3:1 for inputs and secondary buttons (WCAG 1.4.11).
+Audit: `pnpm check:contrast`.
 
 Direction: **Data workbench** (human-approved 2026-12-04, Q-04). Warm neutral paper, editorial
 display type over dense sans UI, one rust accent, real dark mode. Tokens are CSS custom properties
@@ -14,15 +20,16 @@ on `:root`; Tailwind v4 maps them via `@theme` so utilities stay semantic.
 | `--surface-3` | `#EDE4D8` | pressed, code background |
 | `--ink` | `#1A1512` | primary text |
 | `--ink-2` | `#4B4139` | secondary text |
-| `--muted` | `#7C6F62` | meta, captions |
+| `--muted` | `#736658` | meta, captions |
 | `--line` | `#E5D9C9` | hairlines |
-| `--line-2` | `#D3C2AC` | strong borders |
+| `--line-2` | `#D3C2AC` | strong decorative borders |
+| `--control-line` | `#A08B70` | input / secondary-button boundary (≥3:1) |
 | `--accent` | `#B4441C` | primary action, active nav, focus |
 | `--accent-2` | `#8F3515` | hover/pressed |
 | `--accent-ink` | `#FFF7F1` | text on accent |
 | `--accent-soft` | `#F7E3D6` | selected row, hint chip |
 | `--ok` / `--ok-soft` | `#2E6B4F` / `#E3F0E8` | pass, independent |
-| `--warn` / `--warn-soft` | `#9A6410` / `#F8EBD2` | assisted pass, truncation |
+| `--warn` / `--warn-soft` | `#8F5C0D` / `#F8EBD2` | assisted pass, truncation |
 | `--err` / `--err-soft` | `#A32A22` / `#F8E0DC` | SQL errors, fail |
 | `--info` / `--info-soft` | `#23566E` / `#E1EEF3` | neutral notes |
 
@@ -39,6 +46,7 @@ on `:root`; Tailwind v4 maps them via `@theme` so utilities stay semantic.
 | `--muted` | `#9C8F80` |
 | `--line` | `#332B24` |
 | `--line-2` | `#4B3E33` |
+| `--control-line` | `#7C6A57` |
 | `--accent` | `#E8763F` |
 | `--accent-2` | `#F08E5C` |
 | `--accent-ink` | `#1B1109` |
@@ -79,3 +87,5 @@ never below 12 px; body copy 15–16 px. Numeric table cells use `--font-mono` w
 3. Respect `prefers-reduced-motion`: all transitions become `0ms`.
 4. Focus ring: `2px solid var(--accent)` with `2px` offset; never `outline: none` without replacement.
 5. Dark mode is a first-class theme, not an inversion filter.
+6. Text pairs must pass WCAG AA (4.5:1) and control boundaries 3:1 — enforced by
+   `scripts/check-contrast.mjs`, not by eye.

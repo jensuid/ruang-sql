@@ -21,6 +21,13 @@ Environment: macOS (Intel), Node 24.19.0, pnpm 11.28.5, system Google Chrome.
 | **G6 gate** | 2026-12-04 | `pnpm e2e` | `10 passed (2.4m)` — journeys, AC-03 timeout, AC-07/10 reset, AC-08 reload, CSV import/export, zero third-party requests |
 | Visual evidence | 2026-12-04 | Playwright screenshots | 11 frames in `docs/design/frames/` (light, dark, mobile, idle/result/pass, explore, skills, work) |
 | Offline posture | 2026-12-04 | E2E request monitor | no request outside `127.0.0.1:5199`, `data:`, `blob:` during the flow |
+| Asset locality | 2026-12-04 | `grep -rhoE "https?://…" dist` | only XML namespace URIs + doc links; no CDN asset URL in the bundle |
+| Contrast (WCAG AA) | 2026-12-04 | `pnpm check:contrast` | light + dark, 17 pairs each → `ALL PASS` (text ≥4.5:1, control boundary ≥3:1) |
+| Keyboard-only core journey | 2026-12-04 | `pnpm exec playwright test tests/e2e/a11y.spec.ts` | 3 passed — Tab→skip link→CTA→editor→⌘⏎ run→⌘⇧⏎ check |
+| Markup audit (all screens) | 2026-12-04 | same suite | no unnamed buttons, unlabeled inputs, positive tabindex; exactly 1 `h1`; live region present per screen |
+| Performance (NFR-02) | 2026-12-04 | `pnpm e2e` (`perf.spec`) | `run_ms=150–479`, `home_interactive_ms=1525–1967`, `first_result_ms=3718–5526` (cold, includes 688 kB wasm), capped 1 000-row query `688–1084 ms` with 500 rendered rows |
+| Full E2E suite | 2026-12-04 | `pnpm e2e` | **16 passed** (journeys, AC-03/07/08/10, a11y, perf, CSV, privacy) |
+| Cross-browser | 2026-12-04 | `playwright install firefox` | **not verified on this host**: Chromium and Firefox builds are unsupported on macOS 13. NFR-07 is Chrome-only evidence; recorded as a limitation, not a pass |
 
 ## Notes
 

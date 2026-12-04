@@ -27,8 +27,8 @@ Status: `DONE` only with in-session passing evidence (P02). Evidence: `QA-EVIDEN
 | FR-21 | L269 | — | T-05, T-11 | `repositories.test` prune 50 · MyWork | DONE |
 | FR-22 | L270 | — | T-10 | m18 content lint + capstone check | DONE |
 | FR-23 | L271 | AC-05, AC-06 | T-03, T-04, T-09 | `runCheck.test` fixture-only · `missions.test` 3 fixtures | DONE |
-| FR-24 | L272 | AC-11 | T-01, T-06, T-13 | E2E mobile viewport · keyboard shortcuts | DONE |
-| FR-25 | L273 | — | T-13 | E2E zero third-party requests · self-hosted wasm/fonts | DONE |
+| FR-24 | L272 | AC-11 | T-01, T-06, T-13 | `a11y.spec` keyboard-only journey + markup audit · mobile frame | DONE |
+| FR-25 | L273 | — | T-13 | E2E zero third-party requests · dist scan: no CDN asset URLs · self-hosted wasm/fonts | DONE |
 | FR-26 | L274 | — | — | — | DEFERRED (Q-09, P2) |
 | FR-27 | L275 | — | — | — | DEFERRED (Q-09, P2) |
 

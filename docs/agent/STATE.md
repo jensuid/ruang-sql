@@ -40,7 +40,7 @@ Evidence recorded at intake; plan approved under the autonomy grant (D-08).
 | 2026-12-04 | _(this commit)_ | T-10…T-13 CSV, prediction/quiz, QA, docs |
 
 Final gate evidence: `pnpm typecheck` 0 · `pnpm test` 103/103 · `pnpm build` 0 ·
-`pnpm e2e` 7/7 · zero third-party network requests.
+`pnpm e2e` 16/16 · `pnpm check:contrast` ALL PASS · zero third-party requests.
 
 ## Open questions
 

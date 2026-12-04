@@ -11,7 +11,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary: 'bg-accent text-accent-ink hover:bg-accent-2',
-        secondary: 'bg-surface text-ink border border-line-2 hover:bg-surface-2',
+        secondary: 'bg-surface text-ink border border-control-line hover:bg-surface-2',
         ghost: 'text-ink-2 hover:bg-surface-2 hover:text-ink',
         destructive: 'bg-err text-white hover:opacity-90',
         link: 'text-accent underline underline-offset-4 hover:text-accent-2',

@@ -232,7 +232,7 @@ export function ExploreLab({ onProgress }: { onProgress: () => void }) {
             value={title}
             onChange={(event) => setTitle(event.target.value)}
             placeholder="Pelanggan tanpa pesanan"
-            className="min-w-56 flex-1 rounded-sm border border-line bg-paper px-2 py-1 text-[13px]"
+            className="min-w-56 flex-1 rounded-sm border border-control-line bg-paper px-2 py-1 text-[13px]"
             autoFocus
           />
           <Button type="submit" variant="primary" size="sm" disabled={!title.trim()}>

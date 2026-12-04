@@ -18,7 +18,8 @@ pnpm dev            # http://localhost:5173
 pnpm build          # typecheck + production build
 pnpm preview        # serve dist/
 pnpm test           # 103 unit tests (vitest)
-pnpm e2e            # Playwright journey + visual evidence (uses system Chrome)
+pnpm e2e            # 16 E2E: journeys, acceptance, a11y, perf, CSV, privacy
+pnpm check:contrast # WCAG AA audit of the design tokens (light + dark)
 ```
 
 Toolchain rules for this repo: **pnpm** for JavaScript, **uv** for any Python (see `scripts/` and
@@ -107,7 +108,8 @@ scripts/     uv-run Python helpers (font fetch)
 - SQL dialect is SQLite; `strftime`, `PRAGMA`, `EXPLAIN QUERY PLAN` are taught deliberately.
 - CSV import treats `1250,5` as text; only dot decimals are inferred as REAL. Deliberate: ambiguous
   separators are not guessed.
-- Playwright uses the installed Google Chrome (`channel: 'chrome'`) because bundled Chromium is not
-  available for this macOS version.
+- Playwright uses the installed Google Chrome (`channel: 'chrome'`) because bundled Chromium **and
+  Firefox** are not available for this macOS version. Cross-browser behaviour (Firefox/Safari) is
+  therefore unverified on this host and recorded as such in `docs/agent/FINAL-VERIFICATION.md`.
 - Storage is per browser profile. Clearing site data deletes drafts, progress, and snapshots; the UI
   says so in My Work.

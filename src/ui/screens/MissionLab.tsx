@@ -386,6 +386,7 @@ export function MissionLab({
                 onClick={resetSandbox}
                 disabled={!client}
                 className="sm:hidden"
+                aria-label="Reset sandbox ke data awal"
               >
                 <RotateCcw className="size-3.5" />
               </Button>

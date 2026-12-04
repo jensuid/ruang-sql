@@ -52,7 +52,7 @@ export function ResultTable({
   const truncated = result.truncated?.rows || result.truncated?.bytes;
   return (
     <div className={cn('min-h-0 overflow-auto', className)}>
-      <table className="w-full border-collapse text-[12.5px]">
+      <table data-testid="result-table" className="w-full border-collapse text-[12.5px]">
         <thead className="sticky top-0 z-10 bg-surface-2">
           <tr>
             <th className="w-10 border-b border-line px-2 py-1.5 text-right text-[11px] font-normal text-muted">

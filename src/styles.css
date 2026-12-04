@@ -40,16 +40,18 @@
   --surface-3: #ede4d8;
   --ink: #1a1512;
   --ink-2: #4b4139;
-  --muted: #7c6f62;
+  --muted: #736658;
   --line: #e5d9c9;
   --line-2: #d3c2ac;
+  /* 3:1 boundary for form controls and secondary buttons (WCAG 1.4.11) */
+  --control-line: #a08b70;
   --accent: #b4441c;
   --accent-2: #8f3515;
   --accent-ink: #fff7f1;
   --accent-soft: #f7e3d6;
   --ok: #2e6b4f;
   --ok-soft: #e3f0e8;
-  --warn: #9a6410;
+  --warn: #8f5c0d;
   --warn-soft: #f8ebd2;
   --err: #a32a22;
   --err-soft: #f8e0dc;
@@ -77,6 +79,7 @@
   --muted: #9c8f80;
   --line: #332b24;
   --line-2: #4b3e33;
+  --control-line: #7c6a57;
   --accent: #e8763f;
   --accent-2: #f08e5c;
   --accent-ink: #1b1109;
@@ -104,6 +107,7 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-line-2: var(--line-2);
+  --color-control-line: var(--control-line);
   --color-accent: var(--accent);
   --color-accent-2: var(--accent-2);
   --color-accent-ink: var(--accent-ink);

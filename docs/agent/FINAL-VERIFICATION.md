@@ -19,5 +19,11 @@ Each row: `check · gate · evidence · fresh?` — `fresh?` must be `yes` (re-r
 | Dependency approvals recorded | G6 | `DEP-REGISTRY.md` — all rows APPROVED 2026-12-04 | yes |
 | No secrets committed | G6 | `git ls-files` contains no `.env`, keys, or tokens | yes |
 | Known defects open | G6 | `DEFECTS.md` — 0 open product defects; D-007 mitigated/documented | yes |
+| WCAG AA contrast on both themes | G6 | `pnpm check:contrast` → ALL PASS (17 pairs × 2 themes) | yes |
+| Keyboard-only core journey | G6 | `a11y.spec` "core mission flow works with the keyboard only" | yes |
+| Markup audit on every screen | G6 | `a11y.spec` "labels, one h1 and a live region" | yes |
+| Performance budgets with numbers | G6 | `perf.spec` logs: run 150–479 ms, home 1.5–2.0 s, cold 3.7–5.5 s, cap 500 rows | yes |
+| No CDN asset URLs in the bundle | G6 | dist scan → only namespace/doc URLs | yes |
+| Cross-browser (Firefox/Safari) | G6 | **not verified** — Playwright browsers unsupported on macOS 13 | partial |
 
 **Verdict:** MVP acceptance criteria AC-01…AC-12 are evidenced. Release decision is the human's (G6).

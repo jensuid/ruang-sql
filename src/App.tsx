@@ -16,6 +16,7 @@ const ExploreLab = lazy(() =>
 import { SkillMap } from './ui/screens/SkillMap';
 import { MyWork } from './ui/screens/MyWork';
 import { TooltipProvider } from './ui/components/tooltip';
+import { StatusAnnouncer } from './ui/components/status-announcer';
 import { cn } from './lib/cn';
 
 export type View = 'home' | 'missions' | 'mission' | 'explore' | 'skills' | 'work';
@@ -88,9 +89,27 @@ function Shell() {
   }, [attempts]);
 
   const currentMission = getMission(missionId);
+  const [navAnnouncement, setNavAnnouncement] = useState('');
+  useEffect(() => {
+    const label =
+      view === 'home'
+        ? 'Beranda'
+        : view === 'missions'
+          ? 'Daftar misi'
+          : view === 'mission' && currentMission
+            ? `Misi ${currentMission.order}: ${currentMission.title}`
+            : view === 'explore'
+              ? 'Explore Lab'
+              : view === 'skills'
+                ? 'Skill map'
+                : 'My Work';
+    setNavAnnouncement(`Membuka ${label}.`);
+  }, [view, currentMission]);
 
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-paper text-ink">
+      <StatusAnnouncer message={navAnnouncement} />
+
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm"

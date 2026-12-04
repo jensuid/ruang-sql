@@ -16,3 +16,5 @@ Format: `D-xx · date · context · decision · refs`. Only non-obvious calls; s
 | `D-10` | 2026-12-04 | Main bundle exceeded 500 kB with CodeMirror eager-loaded | Mission Lab and Explore Lab are `React.lazy` chunks; shell stays eager | §NFR-02 |
 | `D-11` | 2026-12-04 | Evaluator needs `probeSql` to re-run a plan after learner DDL | Contract amended v1 → v1.1 (additive) and documented in both contract files | D7.5 |
 | `D-12` | 2026-12-04 | CSV decimal commas are ambiguous (`1.250,5`) | Only dot decimals infer REAL; comma decimals stay TEXT and are shown in preview | §8.5 |
+| `D-13` | 2026-12-04 | NFR-02 has no reference environment (SC-01) | Performance budgets measured on: Intel macOS 13, Node 24.19, system Chrome, localhost preview; run-to-result <2 s, cold start <6 s, logged per E2E run | NFR-02, SC-01 |
+| `D-14` | 2026-12-04 | Interactive control boundaries failed WCAG 1.4.11 | Added `--control-line` token (additive token-contract amendment v1.1); decorative hairlines stay `--line/--line-2` | D-010, DESIGN-TOKENS v1.1 |
