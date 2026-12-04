@@ -1,0 +1,27 @@
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Node / pnpm (project-local store per D-07)
+node_modules/
+.pnpm-store/
+.cache/
+*.log
+npm-debug.log*
+
+# Build output
+dist/
+dist-ssr/
+coverage/
+playwright-report/
+test-results/
+
+# Local env
+.env
+.env.local
+
+# Python (uv)
+.venv/
+__pycache__/
+*.pyc
