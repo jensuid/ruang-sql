@@ -28,7 +28,7 @@ export default defineConfig({
   }),
   webServer: {
     // Production preview: no Vite dependency-optimizer reload mid-test.
-    command: 'pnpm build && pnpm preview --port 5199 --strictPort',
+    command: 'pnpm build && pnpm preview --port 5199 --strictPort --host 127.0.0.1',
     url: 'http://127.0.0.1:5199',
     reuseExistingServer: false,
     timeout: 60_000,
