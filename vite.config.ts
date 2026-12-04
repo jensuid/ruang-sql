@@ -25,6 +25,8 @@ function cspPlugin(): Plugin {
 }
 
 export default defineConfig({
+  // GitHub project pages live under /<repo>/; local dev and preview stay at root.
+  base: process.env.VITE_BASE ?? '/',
   plugins: [react(), tailwindcss(), cspPlugin()],
   worker: { format: 'es' },
   build: {

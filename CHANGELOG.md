@@ -2,6 +2,13 @@
 
 All notable changes to Ruang SQL. Format loosely follows Keep a Changelog; versions are the app's.
 
+## [0.3.1] — 2026-12-04
+
+### Added
+
+- **GitHub Pages deployment** — `VITE_BASE`-driven base path, base-aware service worker scope and
+  manifest (`./`), shell copy as `404.html`, and a Pages workflow using the official actions.
+
 ## [0.3.0] — 2026-12-04
 
 ### Added

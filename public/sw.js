@@ -2,17 +2,19 @@
  * Bump CACHE_VERSION when the shell changes so clients pick up the new build.
  */
 const CACHE_VERSION = 'ruang-sql-0.3.0';
-const STATIC = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
+const scopeUrl = (path) => new URL(path, self.registration.scope).href;
+const STATIC = ['./', './index.html', './manifest.webmanifest', './icon.svg'].map(scopeUrl);
 
 /** Read the hashed asset URLs out of the built index.html and precache them. */
 async function precacheShell(cache) {
   const results = await Promise.allSettled(STATIC.map((url) => cache.add(url)));
   try {
-    const response = await fetch('/index.html', { cache: 'no-store' });
+    const response = await fetch(scopeUrl('./index.html'), { cache: 'no-store' });
     const html = await response.text();
     const assets = new Set();
-    for (const match of html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)) {
-      assets.add(match[1]);
+    // Built asset URLs already include the deployment base (e.g. /ruang-sql/assets/…).
+    for (const match of html.matchAll(/(?:src|href)="([^"]*\/assets\/[^"]+)"/g)) {
+      assets.add(new URL(match[1], self.registration.scope).href);
     }
     await Promise.allSettled([...assets].map((url) => cache.add(url)));
   } catch {
@@ -60,7 +62,7 @@ self.addEventListener('fetch', (event) => {
           return response;
         })
         .catch(() => {
-          if (request.mode === 'navigate') return caches.match('/index.html', { ignoreVary: true });
+          if (request.mode === 'navigate') return caches.match(scopeUrl('./index.html'), { ignoreVary: true });
           return Response.error();
         });
     }),
