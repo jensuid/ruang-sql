@@ -2,7 +2,7 @@
 
 **Project:** `ruang-sql` (working title: Ruang SQL — Interactive Learning Lab)
 **Mode:** INJECTION
-**Phase:** B (intake) — awaiting intake answers (G0/G1)
+**Phase:** C (planning complete) — implementation Wave 1, next T-01
 **Updated:** 2026-12-04
 
 ## Pins (SHA-256)
@@ -26,8 +26,8 @@
 
 ## Open questions
 
-- **BLOCKING:** Q-01 (stack), Q-02 (dependency approval), Q-03 (MVP depth), Q-04 (design direction).
-- Non-blocking defaults recorded in `OPEN-QUESTIONS.md`; silence ⇒ default proceeds.
+- **Resolved 2026-12-04:** Q-01 stack + Tailwind/shadcn, Q-02 deps approved, Q-03 P0→full, Q-04 data-workbench.
+- Autonomy through G2 granted (D-08); G5/G6 reported at the end. Defaults for Q-05…Q-10 proceed.
 
 ## Evidence ledger
 
@@ -37,6 +37,6 @@
 
 ## Next
 
-1. Human answers Q-01…Q-04 → record in OPEN-QUESTIONS.md.
-2. Phase C planning (T-01) → architecture, frozen contracts, task backlog, wave plan → **G2**.
-3. No implementation code before G2. No UI code before design approval (Q-04).
+1. Wave 1: T-01 scaffold → T-02 worker → T-03 datasets → T-04 evaluator → T-05 persistence.
+2. Wave 2: T-06…T-09 Mission Lab MVP, then G5 visual review.
+3. Wave 3: T-10…T-13 (18 missions, Explore Lab, CSV, QA) → G6.

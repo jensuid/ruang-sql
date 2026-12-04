@@ -20,4 +20,9 @@ Each question carries a proposed default. Non-blocking defaults proceed silently
 
 | ID | Answer | Date | Recorded by |
 |---|---|---|---|
-| — | _(none yet)_ | — | — |
+| `Q-01` | **Approved option 1 + Tailwind CSS v4 + shadcn/ui** (human: "setuju 1 tambahkan tailwind dan chadcn") | 2026-12-04 | human |
+| `Q-02` | **Approved** — full dependency set incl. Tailwind/shadcn rows | 2026-12-04 | human |
+| `Q-03` | **Stage 1 P0 core (6 missions) first, then all 18 + Explore Lab + CSV** | 2026-12-04 | human |
+| `Q-04` | **Data workbench** — warm neutral, editorial type, one strong accent, dark mode | 2026-12-04 | human |
+| — (G2/autonomy) | **Proceed autonomously**: write plan + contracts, then implement; report at end. Human retains review of the artifacts | 2026-12-04 | human |
+| `Q-05`–`Q-10` | Not answered → defaults in this table proceed | — | — |

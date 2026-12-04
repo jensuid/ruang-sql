@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------- self-hosted fonts (SIL OFL 1.1, latin subset) ---------- */
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/fonts/Inter-normal-400-600.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("./assets/fonts/InstrumentSerif-normal-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("./assets/fonts/InstrumentSerif-italic-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./assets/fonts/JetBrainsMono-normal-400-600.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- tokens: light ---------- */
+:root {
+  --paper: #faf6ef;
+  --surface: #ffffff;
+  --surface-2: #f4eee5;
+  --surface-3: #ede4d8;
+  --ink: #1a1512;
+  --ink-2: #4b4139;
+  --muted: #7c6f62;
+  --line: #e5d9c9;
+  --line-2: #d3c2ac;
+  --accent: #b4441c;
+  --accent-2: #8f3515;
+  --accent-ink: #fff7f1;
+  --accent-soft: #f7e3d6;
+  --ok: #2e6b4f;
+  --ok-soft: #e3f0e8;
+  --warn: #9a6410;
+  --warn-soft: #f8ebd2;
+  --err: #a32a22;
+  --err-soft: #f8e0dc;
+  --info: #23566e;
+  --info-soft: #e1eef3;
+
+  --shadow-1: 0 1px 2px rgb(26 21 18 / 0.06);
+  --shadow-2: 0 8px 24px -12px rgb(26 21 18 / 0.18);
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --header-h: 56px;
+  --rail-w: 232px;
+  --rail-w-sm: 64px;
+}
+
+/* ---------- tokens: dark ---------- */
+[data-theme="dark"] {
+  --paper: #14110e;
+  --surface: #1c1815;
+  --surface-2: #241f1a;
+  --surface-3: #2c2620;
+  --ink: #f3ebe0;
+  --ink-2: #cdbfb0;
+  --muted: #9c8f80;
+  --line: #332b24;
+  --line-2: #4b3e33;
+  --accent: #e8763f;
+  --accent-2: #f08e5c;
+  --accent-ink: #1b1109;
+  --accent-soft: #3a2418;
+  --ok: #7fbe99;
+  --ok-soft: #1c2a22;
+  --warn: #dba55c;
+  --warn-soft: #2e2415;
+  --err: #e58b84;
+  --err-soft: #301a18;
+  --info: #8fb9cc;
+  --info-soft: #17262c;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-2: 0 8px 24px -12px rgb(0 0 0 / 0.6);
+}
+
+/* ---------- tailwind theme mapping ---------- */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-err: var(--err);
+  --color-err-soft: var(--err-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --shadow-card: var(--shadow-1);
+  --shadow-float: var(--shadow-2);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
+  }
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  table {
+    border-collapse: collapse;
+  }
+  code,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0ms !important;
+      transition-duration: 0ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility hairline {
+  border: 1px solid var(--line);
+}
+
+@utility label-caps {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+@utility num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* thin scrollbars that match the theme */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--line-2);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
