@@ -36,7 +36,8 @@ Environment: macOS (Intel), Node 24.19.0, pnpm 11.28.5, system Google Chrome.
 | Offline reload (FR-25) | 2026-12-04 | `offline.spec` | network off → reload → mission opens → SQL returns 24 rows |
 | CSP under wasm | 2026-12-04 | `offline.spec` | zero `Refused to` / CSP console errors during a query |
 | Full E2E suite | 2026-12-04 | `pnpm e2e` | **28 passed** (journeys, AC-03/07/08/10, a11y, perf, layout, CSV, privacy, package, recommendations) |
-| Cross-browser | 2026-12-04 | `playwright install firefox` | **not verified on this host**: Chromium and Firefox builds are unsupported on macOS 13. NFR-07 is Chrome-only evidence; recorded as a limitation, not a pass |
+| Cross-browser (CI) | 2026-12-04 | GitHub Actions runs `47316200073` | **firefox: success · webkit: success · chrome (verify): success** — all 28 E2E per engine |
+| GitHub Pages deploy | 2026-12-04 | run `47316200124` | success — https://jensuid.github.io/ruang-sql/ returns 200, assets under `/ruang-sql/`, SW scope correct |
 
 ## Notes
 

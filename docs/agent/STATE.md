@@ -2,7 +2,7 @@
 
 **Project:** `ruang-sql` (working title: Ruang SQL — Interactive Learning Lab)
 **Mode:** INJECTION (sequential, single integrator)
-**Phase:** 0.3.0 — offline/PWA, CSP, activity viewer, browser matrix
+**Phase:** 0.3.1 — deployed (GitHub Pages), CI green on Chrome/Firefox/WebKit
 **Updated:** 2026-12-04
 
 ## Pins (SHA-256)
@@ -40,7 +40,7 @@ Evidence recorded at intake; plan approved under the autonomy grant (D-08).
 | 2026-12-04 | _(this commit)_ | T-10…T-13 CSV, prediction/quiz, QA, docs |
 
 Final gate evidence: `pnpm typecheck` 0 · `pnpm test` 103/103 · `pnpm build` 0 ·
-`pnpm e2e` 28/28 · `pnpm check:contrast` ALL PASS (4 palettes × 2 themes) · zero third-party requests.
+`pnpm e2e` 28/28 local · 28/28 × 3 engines in CI · `pnpm check:contrast` ALL PASS (4 palettes × 2 themes) · zero third-party requests.
 
 ## Open questions
 
@@ -48,6 +48,9 @@ All intake questions resolved or defaulted. `SC-01` (NFR measurement recipes) an
 (fixture scope wording) remain **proposals** in SPEC-CHANGE.md; neither blocks MVP.
 
 ## Delivery
+
+- **Live:** https://jensuid.github.io/ruang-sql/ · **Repo:** https://github.com/jensuid/ruang-sql
+- CI (`verify`, `cross-browser`, `pages`) green on `main`.
 
 - `CHANGELOG.md` (0.1.0), `docs/delivery/HANDOVER.md`, `.github/workflows/ci.yml`.
 - Git tag `v0.1.0` created after the acceptance commit.

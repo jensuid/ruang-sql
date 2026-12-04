@@ -2,6 +2,9 @@
 
 **Live:** https://jensuid.github.io/ruang-sql/ · **Repo:** https://github.com/jensuid/ruang-sql
 
+[![verify](https://github.com/jensuid/ruang-sql/actions/workflows/ci.yml/badge.svg)](https://github.com/jensuid/ruang-sql/actions/workflows/ci.yml)
+[![pages](https://github.com/jensuid/ruang-sql/actions/workflows/pages.yml/badge.svg)](https://github.com/jensuid/ruang-sql/actions/workflows/pages.yml)
+
 A mission-first SQL learning lab for the browser. Learners investigate a small shop dataset with
 real SQL (SQLite compiled to WebAssembly), get layered feedback, request hints, and build a skill
 profile. No account, no backend, no data leaves the device.
@@ -117,9 +120,8 @@ scripts/     uv-run Python helpers (font fetch)
   paper stays the same. All palettes are contrast-audited in both themes.
 - CSV import treats `1250,5` as text; only dot decimals are inferred as REAL. Deliberate: ambiguous
   separators are not guessed.
-- Playwright defaults to installed Google Chrome (`channel: 'chrome'`) because bundled Chromium and
-  Firefox are unavailable on this macOS version. Run `PLAYWRIGHT_BROWSERS=firefox pnpm e2e` (or
-  `webkit`) on a supporting host; CI already has a matrix job for both.
+- Playwright defaults to installed Google Chrome locally; CI runs the same suite on Firefox and
+  WebKit (all green). Use `PLAYWRIGHT_BROWSERS=firefox|webkit pnpm e2e` on a supporting host.
 - The service worker is production-only. Offline means "reload and keep using the app"; it is not a
   background-sync PWA.
 - Storage is per browser profile. Clearing site data deletes drafts, progress, and snapshots; the UI

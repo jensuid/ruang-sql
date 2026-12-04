@@ -6,7 +6,8 @@ All notable changes to Ruang SQL. Format loosely follows Keep a Changelog; versi
 
 ### Added
 
-- **GitHub Pages deployment** — live at https://jensuid.github.io/ruang-sql/ ; `VITE_BASE`-driven base
+- **GitHub Pages deployment** — live at https://jensuid.github.io/ruang-sql/; CI green on Chrome,
+  Firefox and WebKit; `VITE_BASE`-driven base
   path, base-aware service worker scope and manifest (`./`), shell copy as `404.html`, and a Pages
   workflow using the official actions.
 

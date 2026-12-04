@@ -17,3 +17,5 @@
 | 2026-12-04 | Delivery (P13) | `b705431` | CHANGELOG, handover pack, CI workflow, tag v0.1.0 |
 | 2026-12-04 | P2 (T-14/T-15) | `58b4360` | FR-26 project packages, FR-27 recommendations, tag v0.2.0 |
 | 2026-12-04 | 0.3.0 offline/PWA | `94e1087` | Service worker, CSP, manifest, error boundary, activity viewer, browser matrix |
+| 2026-12-04 | 0.3.1 Pages | `edd1e8c` | Base-aware build, SW scope, manifest, Pages workflow |
+| 2026-12-04 | CI fixes + deploy | _(this commit)_ | pnpm setup, preview host, a11y engine-agnostic; Pages live, 3 engines green |
