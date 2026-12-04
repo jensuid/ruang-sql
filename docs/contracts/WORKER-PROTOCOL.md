@@ -1,4 +1,8 @@
-# CONTRACT — WORKER PROTOCOL v1 (frozen)
+# CONTRACT — WORKER PROTOCOL v1.1 (frozen)
+
+**Changelog:** v1.1 (2026-12-04) — `check.spec.state` of kind `plan` gains a required
+`probeSql: string` so the evaluator can re-run `EXPLAIN QUERY PLAN` after the learner's DDL.
+Additive; no v1 consumer breaks.
 
 Owner: `src/runtime/*`. Consumers: UI state layer, evaluator tests.
 Changing any field here requires a versioned amendment (D7.5).

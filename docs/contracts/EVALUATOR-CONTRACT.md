@@ -1,4 +1,7 @@
-# CONTRACT — EVALUATOR v1 (frozen)
+# CONTRACT — EVALUATOR v1.1 (frozen)
+
+**Changelog:** v1.1 (2026-12-04) — plan checks carry `probeSql`; layer 7 also hosts the
+opt-in structural (token) checks, since both answer "is the query shaped as the lesson requires".
 
 Owner: `src/eval/*`. Consumers: worker (`check`), unit tests, mission content authoring.
 The evaluator answers "does this query answer the question", not "is this query text equal to mine".

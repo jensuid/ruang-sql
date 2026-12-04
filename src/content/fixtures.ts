@@ -1,5 +1,5 @@
-import { buildSeed, type CustomerRow, type Fixture, type OrderRow } from './datasets';
-import type { Fixture as FixtureType } from './types';
+import { buildSeed, type CustomerRow, type OrderRow } from './datasets';
+import type { Fixture } from './types';
 
 /**
  * Hidden fixtures are schema-equivalent but content-different (AC-06, RG-03).
@@ -102,7 +102,7 @@ export const HIDDEN_FIXTURE_SPECS: FixtureSpec[] = [
 
 export const HIDDEN_FIXTURES: Fixture[] = HIDDEN_FIXTURE_SPECS.map(generateFixture);
 
-export function fixtureById(id: string, visibleSeed: string): FixtureType | undefined {
+export function fixtureById(id: string, visibleSeed: string): Fixture | undefined {
   if (id === 'visible') {
     return {
       id: 'visible',

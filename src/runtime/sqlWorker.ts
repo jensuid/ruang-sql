@@ -3,6 +3,7 @@ import initSqlJs, { type Database, type SqlJsStatic } from 'sql.js';
 import wasmUrl from 'sql.js/dist/sql-wasm.wasm?url';
 import { LIMITS } from './limits';
 import { executeSql, introspect } from './sqlCore';
+import { runCheck } from '../eval/runCheck';
 import type { InitMsg, Limits, WorkerRequest, WorkerResponse } from './protocol';
 
 interface WorkerScope {
@@ -80,13 +81,9 @@ ctx.onmessage = (event: MessageEvent<WorkerRequest>) => {
           return;
         }
         case 'check': {
-          // Wire-up lands with the evaluator (T-04); the client never sends this before then.
-          post({
-            type: 'failure',
-            id: msg.id,
-            code: 'EVAL_NOT_READY',
-            message: 'Evaluator not wired yet',
-          });
+          if (!SQL) throw new Error('sql.js not ready');
+          const result = runCheck({ sql: msg.sql, spec: msg.spec, SQL, limits });
+          post({ type: 'checkResult', id: msg.id, result });
           return;
         }
         default: {
