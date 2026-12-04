@@ -12,7 +12,7 @@
 | `ideas/Spec_Produk_Ruang_SQL_Interactive_Learning_Lab.md` | `bb557af3486e92be1aa9e4064dc9ab9a787a6452f4a54758fa3707393048cbdd` | Original, read-only |
 | `docs/spec/Spec_Produk_Ruang_SQL_Interactive_Learning_Lab.md` | `bb557af3486e92be1aa9e4064dc9ab9a787a6452f4a54758fa3707393048cbdd` | Byte-identical snapshot |
 | `CLAUDE.md` / `AGENTS.md` | `8f55794456f530796fb6e3b0fff65fceb8a4d857a3b58a0117e45a9658b188e5` | Verbatim RULES.md v1.0.0 |
-| `docs/design/DESIGN-SYSTEM.md` | `5e34…` (see git) | Human-approved direction, screenshots in `docs/design/frames/` |
+| `docs/design/DESIGN-SYSTEM.md` | `6e68eedb6f44…` | Human-approved direction, screenshots in `docs/design/frames/` |
 
 ## Tier
 
