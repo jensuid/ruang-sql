@@ -38,7 +38,7 @@ export function Home({
       <div className="mx-auto max-w-5xl px-5 py-10 sm:px-8">
         <p className="label-caps mb-3">Interactive Learning Lab</p>
         <h1 className="max-w-3xl font-display text-[42px] leading-[1.03] tracking-[-0.02em] sm:text-[56px]">
-          Bawa pertanyaanmu. <span className="italic text-accent">Temukan jawabannya</span> dengan
+          Bawa pertanyaanmu. <span className="text-accent">Temukan jawabannya</span> dengan
           SQL.
         </h1>
         <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ink-2">

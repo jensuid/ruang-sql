@@ -21,7 +21,7 @@ export function Panel({
 }) {
   return (
     <section
-      className={cn('flex min-h-0 flex-col overflow-hidden rounded-lg border border-line bg-surface', className)}
+      className={cn('flex min-h-0 min-w-0 flex-col overflow-hidden rounded-lg border border-line bg-surface', className)}
       {...props}
     >
       {(title || actions || eyebrow) && (
@@ -33,7 +33,7 @@ export function Panel({
           {actions && <div className="flex shrink-0 items-center gap-1">{actions}</div>}
         </header>
       )}
-      <div className={cn('min-h-0 flex-1 overflow-auto', bodyClassName)}>{children}</div>
+      <div className={cn('min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden', bodyClassName)}>{children}</div>
     </section>
   );
 }

@@ -1,4 +1,9 @@
-# CONTRACT — DESIGN TOKENS v1.2 (frozen)
+# CONTRACT — DESIGN TOKENS v1.3 (frozen)
+
+**Changelog v1.3 (2026-12-04, eval round 2):** display type now uses the **UI family** (Plus Jakarta
+Sans) at the same size/weight (E3 = E4) — Fraunces was removed from the bundle; the navigation rail
+narrows from 232 px to **176 px** (E1); panel content is shrink-safe (`min-w-0`, wrapping code, no
+horizontal clipping in the coach) (E2).
 
 **Changelog v1.2 (2026-12-04, eval E1–E3):** UI face Inter → **Plus Jakarta Sans** (400–700, wider
 x-height, sturdier at 13–15 px); display Instrument Serif → **Fraunces** (variable 400–700 + optical
@@ -66,7 +71,7 @@ on `:root`; Tailwind v4 maps them via `@theme` so utilities stay semantic.
 
 | Token | Value |
 |---|---|
-| `--font-display` | `"Fraunces", ui-serif, Georgia, serif` |
+| `--font-display` | `"Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif` (same family as UI) |
 | `--font-sans` | `"Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif` |
 | `--font-mono` | `"JetBrains Mono", ui-monospace, SFMono-Regular, monospace` |
 | sizes | `12 / 13 / 15 / 16 / 18 / 22 / 28 / 38 / 50` px (`--text-xs … --text-4xl`) |
@@ -97,7 +102,7 @@ the header. Neutral tokens (`--paper`, `--ink`, `--line`, status colours) never 
 | radius | `--radius-sm 4px`, `--radius-md 8px`, `--radius-lg 12px`, `--radius-full 999px` |
 | shadow | `--shadow-1 0 1px 2px rgb(26 21 18 / .06)`, `--shadow-2 0 8px 24px -12px rgb(26 21 18 / .18)` |
 | motion | `--ease cubic-bezier(.2,0,0,1)`, `--dur-1 120ms`, `--dur-2 200ms` |
-| layout | header `56px`, rail `232px` (desktop ≥1180) / icon-only `64px` (900–1180), bottom tabs `<900` |
+| layout | header `56px`, rail `176px` (desktop ≥900), bottom tabs `<900` |
 
 ## Rules
 

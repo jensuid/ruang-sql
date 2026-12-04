@@ -27,9 +27,11 @@ Environment: macOS (Intel), Node 24.19.0, pnpm 11.28.5, system Google Chrome.
 | Markup audit (all screens) | 2026-12-04 | same suite | no unnamed buttons, unlabeled inputs, positive tabindex; exactly 1 `h1`; live region present per screen |
 | Performance (NFR-02) | 2026-12-04 | `pnpm e2e` (`perf.spec`) | `run_ms=150–479`, `home_interactive_ms=1525–1967`, `first_result_ms=3718–5526` (cold, includes 688 kB wasm), capped 1 000-row query `688–1084 ms` with 500 rendered rows |
 | Design revision 2 (E1–E3) | 2026-12-04 | `pnpm e2e` | **21 passed** (adds 3 resize tests, palette switching/persistence, palette frames) |
+| Design revision 3 (E1/E2/E3) | 2026-12-04 | `pnpm e2e` | **23 passed** (adds 1267 px overflow test + 1024 px title test) |
+| Coach shrink-safety | 2026-12-04 | `layout.spec` | at minimum pane width: no descendant paints past the panel; page overflow ≤1 px |
 | Palette contrast | 2026-12-04 | `pnpm check:contrast` | 4 palettes × 2 themes → `ALL PASS` (teal/indigo/plum/forest) |
 | Resizable panes | 2026-12-04 | `layout.spec` | drag left panel +70 px, keyboard −32 px, coach +60 px, editor +60 px, double-click resets to 300 px |
-| Full E2E suite | 2026-12-04 | `pnpm e2e` | **21 passed** (journeys, AC-03/07/08/10, a11y, perf, layout, CSV, privacy) |
+| Full E2E suite | 2026-12-04 | `pnpm e2e` | **23 passed** (journeys, AC-03/07/08/10, a11y, perf, layout, CSV, privacy) |
 | Cross-browser | 2026-12-04 | `playwright install firefox` | **not verified on this host**: Chromium and Firefox builds are unsupported on macOS 13. NFR-07 is Chrome-only evidence; recorded as a limitation, not a pass |
 
 ## Notes

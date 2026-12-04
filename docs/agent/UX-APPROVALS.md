@@ -9,6 +9,7 @@
 | `DP-05` Skill Map | 2026-12-04 | human (autonomy grant, G6 review pending) | v1 — `skills.png` |
 | `DP-06` My Work | 2026-12-04 | human (autonomy grant, G6 review pending) | v1 — `work.png` |
 | Design revision 2 — type, palette, table surface, resizable panes (E1–E3, P1) | 2026-12-04 | human feedback in session | v2 — `palette-{teal,indigo,plum,forest}.png`, refreshed `home-*`, `mission-*` |
+| Design revision 3 — 176 px rail, unified display family, shrink-safe coach | 2026-12-04 | human feedback round 2 | v3 — refreshed `mission-*`, `home-*` |
 
 **Note:** the human chose the visual direction and granted autonomous execution with a review of the
 artifacts at the end ("Lanjut otonom"). The captured frames in `docs/design/frames/` are the visual

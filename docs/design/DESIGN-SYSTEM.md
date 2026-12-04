@@ -14,7 +14,8 @@ steps back. Editorial serif titles give the product a point of view; the dense s
 ## Type
 
 - **UI:** Plus Jakarta Sans 400–700. Body 15 px / 1.55 at weight 420; labels 11 px caps at 600.
-- **Display:** Fraunces 400–700 with optical sizing, weight 600, tracking −0.02 em.
+- **Display:** the same Plus Jakarta Sans family as the UI, weight 600, tracking −0.02 em.
+  (Revision 3: Fraunces was removed after E3/E4 feedback — one family, two roles.)
 - **Code:** JetBrains Mono 400–600.
 - The first version used Inter + Instrument Serif; at 13–15 px Inter read too thin and Instrument
   Serif had no weight axis. Both are replaced, not just recoloured.
@@ -27,7 +28,7 @@ as the default.
 
 ## Layout
 
-**Desktop (≥1180 px)** — slim left rail (232 px, icon + label), content column, 56 px header.
+**Desktop (≥900 px)** — slim left rail (176 px, icon + label), content column, 56 px header.
 Mission Lab: left panel (brief + schema, default 300 px), centre (editor + results), right panel
 (coach, default 332 px). All three boundaries are **draggable and keyboard-operable**: left/right
 change panel width, the centre divider changes editor-vs-result height. Sizes persist per browser;

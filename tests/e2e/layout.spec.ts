@@ -65,7 +65,7 @@ test.describe('resizable lab layout', () => {
     const panel = page.locator('[style*="--left-pane"]');
     expect((await panel.boundingBox())!.width).toBeGreaterThan(400);
     await handle.dblclick();
-    expect(Math.round((await panel.boundingBox())!.width)).toBe(300);
+    expect(Math.round((await panel.boundingBox())!.width)).toBe(280);
   });
 });
 
@@ -98,5 +98,52 @@ test.describe('palette options', () => {
     }
     await page.getByRole('button', { name: 'Ganti warna aksen' }).click();
     await page.getByRole('button', { name: /Teal/ }).click();
+  });
+});
+
+test.describe('responsive lab at a 1267 px window', () => {
+  test('coach content and the page never overflow horizontally', async ({ page }) => {
+    await page.setViewportSize({ width: 1267, height: 662 });
+    await openMission(page);
+
+    const coachHandle = page.getByRole('separator', { name: 'Lebar panel coach' });
+    await coachHandle.focus();
+    await page.keyboard.press('Home'); // minimum width
+
+    const coach = page.locator('[style*="--right-pane"]');
+    const coachBox = await coach.evaluate((el) => ({
+      scroll: el.scrollWidth,
+      client: el.clientWidth,
+      right: el.getBoundingClientRect().right,
+    }));
+    expect(coachBox.scroll).toBeLessThanOrEqual(coachBox.client + 1);
+    expect(coachBox.right).toBeLessThanOrEqual(1267);
+
+    const pageOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(pageOverflow).toBeLessThanOrEqual(1);
+
+    // Nothing inside the coach may paint past its right edge (clipping check).
+    const inner = await coach.evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      let max = 0;
+      for (const child of el.querySelectorAll('*')) {
+        const rect = child.getBoundingClientRect();
+        if (rect.width > 0 && rect.right > max) max = rect.right;
+      }
+      return { max, right: box.right };
+    });
+    expect(inner.max).toBeLessThanOrEqual(inner.right + 1);
+  });
+
+  test('mission title wraps instead of pushing the layout', async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await openMission(page);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(1);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   });
 });

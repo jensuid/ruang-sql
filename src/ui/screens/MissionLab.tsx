@@ -31,8 +31,8 @@ import { formatDuration } from '../../lib/format';
 
 type MobileTab = 'data' | 'sql' | 'coach';
 
-const DEFAULT_LEFT = 300;
-const DEFAULT_RIGHT = 332;
+const DEFAULT_LEFT = 280;
+const DEFAULT_RIGHT = 320;
 const DEFAULT_SPLIT = 46;
 
 function storedSize(key: string, fallback: number, min: number, max: number): number {
@@ -69,10 +69,10 @@ export function MissionLab({
   const [announcement, setAnnouncement] = useState('');
   const [mobileTab, setMobileTab] = useState<MobileTab>('sql');
   const [leftWidth, setLeftWidth] = useState(() =>
-    storedSize('ui.leftW', DEFAULT_LEFT, 240, 460),
+    storedSize('ui.leftW', DEFAULT_LEFT, 224, 420),
   );
   const [rightWidth, setRightWidth] = useState(() =>
-    storedSize('ui.rightW', DEFAULT_RIGHT, 264, 480),
+    storedSize('ui.rightW', DEFAULT_RIGHT, 288, 440),
   );
   const [editorSplit, setEditorSplit] = useState(() =>
     storedSize('ui.editorSplit', DEFAULT_SPLIT, 20, 78),
@@ -279,7 +279,7 @@ export function MissionLab({
   const canCheck = Boolean(client) && !running && !checking;
 
   return (
-    <div className="flex h-full min-h-0 flex-col">
+    <div className="flex h-full min-h-0 min-w-0 flex-col">
       <StatusAnnouncer message={announcement} assertive={Boolean(runError)} />
 
       <div className="flex shrink-0 items-start gap-3 px-3 pt-3">
@@ -298,7 +298,7 @@ export function MissionLab({
               </Badge>
             ))}
           </div>
-          <h1 className="mt-0.5 font-display text-[26px] leading-tight">{mission.title}</h1>
+          <h1 className="mt-0.5 min-w-0 font-display text-[24px] leading-tight break-words">{mission.title}</h1>
         </div>
         <div className="hidden items-center gap-2 sm:flex">
           <Button
@@ -388,8 +388,8 @@ export function MissionLab({
         <ResizeHandle
           orientation="vertical"
           value={leftWidth}
-          min={240}
-          max={460}
+          min={224}
+          max={420}
           defaultValue={DEFAULT_LEFT}
           onChange={setLeftWidth}
           label="Lebar panel data"
@@ -526,8 +526,8 @@ export function MissionLab({
         <ResizeHandle
           orientation="vertical"
           value={rightWidth}
-          min={264}
-          max={480}
+          min={288}
+          max={440}
           defaultValue={DEFAULT_RIGHT}
           onChange={setRightWidth}
           invert={-1}
@@ -543,7 +543,7 @@ export function MissionLab({
           )}
         >
           <Panel eyebrow="Coach" title="Konsep & bantuan" className="min-h-0 flex-1">
-            <div className="space-y-4 px-3 py-3">
+            <div className="min-w-0 space-y-4 px-3 py-3">
               {mission.prediction && !result && (
                 <section className="rounded-md border border-info/30 bg-info-soft px-2.5 py-2">
                   <p className="label-caps text-info">Sebelum menjalankan</p>
@@ -584,13 +584,13 @@ export function MissionLab({
 
               <section>
                 <p className="label-caps">Konsep</p>
-                <p className="mt-1 text-[12.5px] leading-relaxed text-ink-2">
+                <p className="mt-1 break-words text-[12.5px] leading-relaxed text-ink-2">
                   {mission.concept.body}
                 </p>
-                <pre className="mt-2 overflow-x-auto rounded-md bg-surface-3 px-2.5 py-2 font-mono text-[11.5px] text-ink-2">
+                <pre className="mt-2 whitespace-pre-wrap break-words rounded-md bg-surface-3 px-2.5 py-2 font-mono text-[11.5px] text-ink-2">
                   {mission.concept.exampleSql}
                 </pre>
-                <p className="mt-2 rounded-md border border-warn/30 bg-warn-soft px-2.5 py-1.5 text-[12px] text-warn">
+                <p className="mt-2 break-words rounded-md border border-warn/30 bg-warn-soft px-2.5 py-1.5 text-[12px] text-warn">
                   <span className="font-medium">Pitfall: </span>
                   {mission.concept.pitfall}
                 </p>
@@ -660,7 +660,7 @@ export function MissionLab({
                 </div>
                 {solutionOpen ? (
                   <div className="mt-1 space-y-2">
-                    <pre className="overflow-x-auto rounded-md bg-surface-3 px-2.5 py-2 font-mono text-[11.5px] text-ink-2">
+                    <pre className="whitespace-pre-wrap break-words rounded-md bg-surface-3 px-2.5 py-2 font-mono text-[11.5px] text-ink-2">
                       {mission.solutionSql}
                     </pre>
                     <p className="text-[12.5px] leading-relaxed text-ink-2">{mission.debrief}</p>

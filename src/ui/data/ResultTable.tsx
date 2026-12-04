@@ -63,7 +63,7 @@ export function ResultTable({
   return (
     <div className={cn('flex h-full min-h-0 flex-col p-2', className)}>
       <figure className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg border border-line-2/80 bg-surface shadow-card">
-        <figcaption className="flex shrink-0 items-center justify-between gap-3 border-b border-line bg-surface-2 px-3 py-1.5">
+        <figcaption className="flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-line bg-surface-2 px-3 py-1.5">
           <span className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-2">
             <Table2 className="size-3.5 text-accent" aria-hidden />
             Tabel hasil
