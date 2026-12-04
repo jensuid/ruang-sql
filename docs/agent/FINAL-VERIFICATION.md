@@ -30,4 +30,4 @@ Each row: `check · gate · evidence · fresh?` — `fresh?` must be `yes` (re-r
 | Table surface identity per E3 | G6 | captioned result card + schema table cards; frames | yes |
 | Resizable panels per P1 | G6 | `layout.spec` 3 tests: drag, keyboard, reset | yes |
 
-**Verdict:** MVP acceptance criteria AC-01…AC-12 are evidenced. Release decision is the human's (G6).
+**Verdict:** MVP acceptance criteria AC-01…AC-12 are evidenced. **G6 accepted by the human on 2026-12-04** (“sudah ok semua”); no further changes requested in that round.

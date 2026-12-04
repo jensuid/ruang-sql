@@ -2,7 +2,7 @@
 
 **Project:** `ruang-sql` (working title: Ruang SQL — Interactive Learning Lab)
 **Mode:** INJECTION (sequential, single integrator)
-**Phase:** Design revision 3 complete (E1 rail, E2 clipping, E3=E4 type) — **G6 review pending**
+**Phase:** Design accepted (G5) + release accepted (G6, “sudah ok semua”, 2026-12-04)
 **Updated:** 2026-12-04
 
 ## Pins (SHA-256)
@@ -24,7 +24,7 @@ Evidence recorded at intake; plan approved under the autonomy grant (D-08).
 - Q-01…Q-04 answered 2026-12-04; Q-05…Q-10 defaults proceeded.
 - G2: plan + contracts accepted under the human's autonomy grant; artifacts committed before work.
 - G5: design direction approved by the human; frames captured as evidence (not re-reviewed yet).
-- G6: **pending** — release review by the human.
+- G6: **accepted 2026-12-04** — human reviewed the running app and reported “sudah ok semua”.
 
 ## Evidence ledger
 

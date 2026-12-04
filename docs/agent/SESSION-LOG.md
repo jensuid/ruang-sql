@@ -9,4 +9,8 @@
 | 2026-12-04 | T-04 | `aa78f14` | Layered evaluator |
 | 2026-12-04 | T-05 | `e950410` | IndexedDB repositories |
 | 2026-12-04 | T-06…T-09 | `28b1c74` | App shell, Mission Lab, coach, 18 missions |
-| 2026-12-04 | T-10…T-13 + QA | _(final commit)_ | Prediction/quiz, CSV, frames, docs, verification |
+| 2026-12-04 | T-10…T-13 + QA | `4085481` | Prediction/quiz, CSV, frames, docs, verification |
+| 2026-12-04 | QA a11y/perf | `af094f1` | Contrast fixes, keyboard-only + markup tests, perf budgets |
+| 2026-12-04 | Design rev 2 | `9339b6e` | Plus Jakarta Sans, 4 palettes, captioned table, resizable panes |
+| 2026-12-04 | Design rev 3 | `f44daa3` | 176 px rail, shrink-safe coach, display family unified |
+| 2026-12-04 | Acceptance | _(this commit)_ | G5/G6 accepted — “sudah ok semua” |
