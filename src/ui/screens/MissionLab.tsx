@@ -4,6 +4,7 @@ import {
   ArrowRight,
   CheckCheck,
   Database,
+  Eraser,
   Lightbulb,
   Play,
   RotateCcw,
@@ -49,12 +50,14 @@ function storedSize(key: string, fallback: number, min: number, max: number): nu
 
 export function MissionLab({
   missionId,
+  viaTransfer,
   onOpenMission,
   onBack,
   onProgress,
 }: {
   missionId: string;
-  onOpenMission: (id: string) => void;
+  viaTransfer: boolean;
+  onOpenMission: (id: string, options?: { viaTransfer?: boolean }) => void;
   onBack: () => void;
   onProgress: () => void;
 }) {
@@ -91,6 +94,7 @@ export function MissionLab({
   const [panelTab, setPanelTab] = useState<'brief' | 'data'>('brief');
   const [prediction, setPrediction] = useState<string | null>(null);
   const [quizChoice, setQuizChoice] = useState<number | null>(null);
+  const transferLogged = useRef(false);
 
   const editor = useRef<SqlEditorHandle | null>(null);
   const autosaver = useRef<ReturnType<typeof createDraftAutosaver> | null>(null);
@@ -114,6 +118,7 @@ export function MissionLab({
     setPassedHere(false);
     setPrediction(null);
     setQuizChoice(null);
+    transferLogged.current = false;
     setSql('');
     if (repo) {
       void repo.getDraft(missionId).then((draft) => {
@@ -229,6 +234,10 @@ export function MissionLab({
       });
 
       if (outcome.verdict === 'pass') {
+        if (viaTransfer && !transferLogged.current) {
+          transferLogged.current = true;
+          await repo?.logEvent('transfer_passed', { missionId });
+        }
         if (!passedHere) {
           const assisted = hintsOpened > 0 || solutionOpen;
           await repo?.recordOutcome(mission.skillIds, assisted ? 'assisted' : 'independent');
@@ -256,6 +265,7 @@ export function MissionLab({
   }, [
     announce,
     checking,
+    viaTransfer,
     client,
     hintsOpened,
     mission,
@@ -267,6 +277,14 @@ export function MissionLab({
     spec,
     sql,
   ]);
+
+  const clearEditor = useCallback(() => {
+    setSql('');
+    editor.current?.setValue('');
+    editor.current?.focus();
+    autosaver.current?.save(missionId, '');
+    announce('Editor dibersihkan.');
+  }, [announce, missionId]);
 
   const resetSandbox = useCallback(async () => {
     if (!client) return;
@@ -440,6 +458,16 @@ export function MissionLab({
               >
                 <CheckCheck className="size-3.5" />
                 {checking ? 'Memeriksa…' : 'Periksa'}
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={clearEditor}
+                aria-label="Bersihkan editor SQL"
+                title="Kosongkan editor dan draft misi"
+              >
+                <Eraser className="size-3.5" />
+                <span className="hidden sm:inline">Bersihkan</span>
               </Button>
               <Button
                 variant="ghost"
@@ -742,7 +770,12 @@ export function MissionLab({
                     <Button
                       variant="link"
                       className="mt-1 h-auto px-0 text-[12px]"
-                      onClick={() => onOpenMission(mission.transfer.missionId!)}
+                      onClick={() => {
+                        void repo?.logEvent('transfer_attempted', {
+                          missionId: mission.transfer.missionId,
+                        });
+                        onOpenMission(mission.transfer.missionId!, { viaTransfer: true });
+                      }}
                     >
                       Buka variasi ini <ArrowRight className="size-3" />
                     </Button>

@@ -58,6 +58,7 @@ function Shell() {
   const [attempts, setAttempts] = useState<Attempt[]>([]);
   const [progress, setProgress] = useState<SkillProgress[]>([]);
   const [lastMissionId, setLastMissionId] = useState<string | null>(null);
+  const [viaTransfer, setViaTransfer] = useState(false);
 
   const refresh = useCallback(async () => {
     if (!repo) return;
@@ -93,8 +94,9 @@ function Shell() {
   }, [paletteOpen]);
 
   const openMission = useCallback(
-    (id: string) => {
+    (id: string, options?: { viaTransfer?: boolean }) => {
       setMissionId(id);
+      setViaTransfer(Boolean(options?.viaTransfer));
       setView('mission');
       void repo?.setMeta('lastMissionId', id);
       void repo?.logEvent('mission_opened', { missionId: id });
@@ -298,6 +300,7 @@ function Shell() {
           {view === 'mission' && (
             <MissionLab
               missionId={missionId}
+              viaTransfer={viaTransfer}
               onOpenMission={openMission}
               onBack={() => setView('missions')}
               onProgress={refresh}

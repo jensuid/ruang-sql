@@ -1,6 +1,6 @@
 # WAVE-PLAN — v1 (APPROVED, executed)
 
-Status: **WAVES 1–4 COMPLETE** · mode per wave: INJECTION + sequential (single integrator).
+Status: **WAVES 1–4 + PILOT READINESS COMPLETE** · mode per wave: INJECTION + sequential (single integrator).
 Approved at intake under the human autonomy grant (D-08); artifacts reviewed at G6.
 
 ## Wave 1 — Foundation ✅
@@ -39,5 +39,13 @@ Approved at intake under the human autonomy grant (D-08); artifacts reviewed at 
 | 15 | T-17 Six library missions | T-16 | DONE | `missions.test` runs 24 solutions on their own 3 fixtures |
 | 16 | T-18 Dataset switcher, grouped missions, aggregate My Work | T-17 | DONE | `library.spec` 3 E2E · 122 unit · 31 E2E |
 
-NEXT: (none — wave 4 complete)
-GATE: **G6 release review** — accepted 2026-12-04; subsequent releases ship as maintenance.
+## Pilot readiness (0.5.0) ✅
+
+| Order | Task | Depends | Status | Evidence |
+|---|---|---|---|---|
+| 17 | Learning report + metrics + export | T-05 | DONE | `learningReport.test` 6 · `report.spec` |
+| 18 | Clear-editor control (mission + explore) | T-07 | DONE | `report.spec` clear tests |
+| 19 | Cross-dataset recommendations + transfer events | T-18 | DONE | `recommend.test` · event logging |
+
+NEXT: user pilot (`docs/delivery/PILOT-SCRIPT.md`, 5 users)
+GATE: pilot decision — content vs fixes, based on §10 thresholds.

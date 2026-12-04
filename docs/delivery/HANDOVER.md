@@ -67,10 +67,11 @@ Evidence index: `docs/agent/QA-EVIDENCE.md`. Release ledger: `docs/agent/FINAL-V
 1. Add a remote and push; CI is ready in `.github/workflows/ci.yml`.
 2. Cross-browser job: run the same E2E on Firefox/WebKit on a newer host.
 3. P2 shipped: project packages (FR-26) and recommendations (FR-27).
+4. Pilot readiness shipped: learning report + export, `PILOT-SCRIPT.md`.
 4. Stage 4 shipped: second dataset `perpustakaan@1` + 6 missions.
 4. Spec proposals `SC-01` (NFR measurement recipes) and `SC-02` (fixture scope) await a decision.
 
 ## 8. Release
 
-- Version: `0.4.0` (`package.json`), tags `v0.1.0` … `v0.4.0`.
+- Version: `0.5.0` (`package.json`), tags `v0.1.0` … `v0.5.0`.
 - Accepted by the human on 2026-12-04 (G6), recorded in `docs/agent/UX-APPROVALS.md`.

@@ -2,6 +2,25 @@
 
 All notable changes to Ruang SQL. Format loosely follows Keep a Changelog; versions are the app's.
 
+## [0.5.0] — 2026-12-04
+
+### Added
+
+- **Learning report (pilot readiness)** — My Work now computes the §10 metrics from local data:
+  mission funnel (opened → ran → checked → passed), independent vs assisted passes, solution-open
+  count, hint-depth distribution, transfer attempted/passed rate, median time to first pass,
+  per-skill table, active days and error rate. Six pilot metrics are shown against their targets.
+- **Report export** — JSON and CSV downloads. The report contains no SQL text and no result rows.
+- **Cross-dataset recommendations** — once ≥80% of the shop path is passed, Home recommendations
+  pull from the library dataset to encourage transfer.
+- **Transfer telemetry** — clicking a transfer task logs `transfer_attempted`; passing the target
+  logs `transfer_passed`, so the transfer metric is real rather than inferred.
+- **Clear editor button** — Mission Lab and Explore Lab can empty the editor in one click; the
+  mission draft is cleared with it.
+- `docs/delivery/PILOT-SCRIPT.md` — 30-minute moderated test with 5 tasks, observation sheet, and
+  the spec's decision thresholds.
+- 9 new tests (6 report unit, 3 E2E for clear + report export).
+
 ## [0.4.0] — 2026-12-04
 
 ### Added

@@ -23,7 +23,7 @@ pnpm dev            # http://localhost:5173
 pnpm build          # typecheck + production build
 pnpm preview        # serve dist/
 pnpm test           # 103 unit tests (vitest)
-pnpm e2e            # 31 E2E: journeys, acceptance, a11y, perf, CSV, offline, two datasets
+pnpm e2e            # 34 E2E: journeys, acceptance, a11y, perf, CSV, offline, datasets, report
 pnpm check:contrast # WCAG AA audit of the design tokens (light + dark)
 ```
 
@@ -41,6 +41,7 @@ Toolchain rules for this repo: **pnpm** for JavaScript, **uv** for any Python (s
 | Skill map, My Work, autosaved drafts, resume-last-mission | done |
 | Project package export/import + skill-based recommendations | done |
 | Offline reload (service worker), CSP, installable manifest, activity viewer | done |
+| Learning report with pilot metrics + JSON/CSV export, clear-editor button | done |
 | Timeout/cancel with worker kill + recovery, output caps | done |
 | Accessibility: landmarks, live regions, keyboard shortcuts, focus rings, mobile tabs | done |
 | Offline-capable: self-hosted fonts, self-hosted wasm, zero third-party requests | done |

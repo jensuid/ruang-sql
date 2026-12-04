@@ -2,7 +2,7 @@
 
 **Project:** `ruang-sql` (working title: Ruang SQL — Interactive Learning Lab)
 **Mode:** INJECTION (sequential, single integrator)
-**Phase:** 0.4.0 — Stage 4 dataset expansion (perpustakaan@1 + 6 missions)
+**Phase:** 0.5.0 — pilot readiness (learning report, export, clear editor) — awaiting user testing
 **Updated:** 2026-12-04
 
 ## Pins (SHA-256)
@@ -39,8 +39,8 @@ Evidence recorded at intake; plan approved under the autonomy grant (D-08).
 | 2026-12-04 | `28b1c74` | T-06…T-09 shell + lab + coach + 18 missions |
 | 2026-12-04 | _(this commit)_ | T-10…T-13 CSV, prediction/quiz, QA, docs |
 
-Final gate evidence: `pnpm typecheck` 0 · `pnpm test` 122/122 · `pnpm build` 0 ·
-`pnpm e2e` 31/31 local · CI on 3 engines · `pnpm check:contrast` ALL PASS (4 palettes × 2 themes) · zero third-party requests.
+Final gate evidence: `pnpm typecheck` 0 · `pnpm test` 128/128 · `pnpm build` 0 ·
+`pnpm e2e` 34/34 local · CI on 3 engines · `pnpm check:contrast` ALL PASS (4 palettes × 2 themes) · zero third-party requests.
 
 ## Open questions
 
@@ -60,4 +60,5 @@ All intake questions resolved or defaulted. `SC-01` (NFR measurement recipes) an
 1. Add a git remote and push — CI (typecheck/test/build/contrast/E2E) runs unchanged.
 2. Cross-browser E2E (Firefox/WebKit) on a host that supports those browsers.
 3. Decide SC-01/SC-02 (spec owner).
-4. Out of scope: cloud sync, AI tutor, telemetry viewer.
+4. Run the pilot: `docs/delivery/PILOT-SCRIPT.md` (5 users, 30 min), then decide content vs fixes.
+5. Out of scope: cloud sync, AI tutor, cloud telemetry.

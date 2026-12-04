@@ -1,6 +1,13 @@
 import { useMemo } from 'react';
 import { ArrowRight, Compass, LayoutGrid, Sparkles, Target } from 'lucide-react';
-import { SHOP_DATASET_ID, SKILLS, getMission, missionSkills, missionsForDataset } from '../../content';
+import {
+  MISSIONS,
+  SHOP_DATASET_ID,
+  SKILLS,
+  getMission,
+  missionSkills,
+  missionsForDataset,
+} from '../../content';
 import { recommendMissions } from '../../content/recommend';
 import type { Attempt, SkillProgress } from '../../db/schema';
 import type { MissionStatus } from '../../App';
@@ -32,10 +39,13 @@ export function Home({
   const passed = shopMissions.filter((m) => statuses.get(m.id) !== 'none');
   const next = shopMissions.find((m) => statuses.get(m.id) === 'none') ?? shopMissions[0]!;
   const resume = lastMissionId ? getMission(lastMissionId) : undefined;
-  const recommendations = useMemo(
-    () => (progress.length === 0 ? [] : recommendMissions(shopMissions, progress, statuses, 3)),
-    [progress, statuses],
-  );
+  const recommendations = useMemo(() => {
+    if (progress.length === 0) return [];
+    const passedShop = shopMissions.filter((mission) => statuses.get(mission.id) !== 'none').length;
+    // Once the shop path is mostly done, offer the second dataset for transfer.
+    const pool = passedShop / shopMissions.length >= 0.8 ? MISSIONS : shopMissions;
+    return recommendMissions(pool, progress, statuses, 3);
+  }, [progress, shopMissions, statuses]);
   const independent = attempts.filter(
     (a) => a.status === 'pass' && a.hintsUsed === 0 && !a.solutionOpened,
   ).length;

@@ -38,7 +38,9 @@ Environment: macOS (Intel), Node 24.19.0, pnpm 11.28.5, system Google Chrome.
 | Library dataset anomalies | 2026-12-04 | `fixtures.test` | 3 fixtures each: unreturned loans, 2 never-borrowed books, heavy borrowers, 2 inactive, 2 NULL cities, no FK violations |
 | Library missions | 2026-12-04 | `missions.test` | 24 missions × their own 3 fixtures: solutions run clean, column contract matches |
 | Dataset switcher | 2026-12-04 | `library.spec` | library mission passes; Explore switches shop↔library with separate projects; Home points to the second dataset |
-| Full E2E suite | 2026-12-04 | `pnpm e2e` | **31 passed** (journeys, AC-03/07/08/10, a11y, perf, layout, CSV, privacy, package, recommendations) |
+| Learning report | 2026-12-04 | `learningReport.test` (6) + `report.spec` | funnel, independent/assisted, hint depth, transfer, median; export contains no SQL |
+| Clear editor | 2026-12-04 | `report.spec` | mission editor + draft cleared (survives reload); Explore editor cleared |
+| Full E2E suite | 2026-12-04 | `pnpm e2e` | **34 passed** (journeys, AC-03/07/08/10, a11y, perf, layout, CSV, privacy, package, recommendations) |
 | Cross-browser (CI) | 2026-12-04 | GitHub Actions runs `47316200073` | **firefox: success · webkit: success · chrome (verify): success** — all 28 E2E per engine |
 | GitHub Pages deploy | 2026-12-04 | run `47316200124` | success — https://jensuid.github.io/ruang-sql/ returns 200, assets under `/ruang-sql/`, SW scope correct |
 

@@ -5,6 +5,7 @@ import type { EventRecord, QueryRun, SavedQuery } from '../../db/schema';
 import { Badge } from '../components/badge';
 import { Button } from '../components/button';
 import { ConfirmDialog } from '../components/dialog';
+import { LearningReportPanel } from './LearningReportPanel';
 import { Panel } from '../components/panel';
 import { formatDuration, formatNumber } from '../../lib/format';
 import {
@@ -153,6 +154,8 @@ export function MyWork({ onProgress }: { onProgress: () => void }) {
             {flash}
           </p>
         )}
+
+        <LearningReportPanel />
 
         <section className="mt-8">
           <div className="mb-2 flex items-end justify-between">

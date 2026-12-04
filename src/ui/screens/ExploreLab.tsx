@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Download, FileUp, Play, RotateCcw, Save } from 'lucide-react';
+import { Download, Eraser, FileUp, Play, RotateCcw, Save } from 'lucide-react';
 import { DATASET_ORDER, datasetMeta, getDatasetFixtures } from '../../content';
 import { useRepository } from '../../state/repository';
 import { useSqlWorker } from '../../state/useSqlWorker';
@@ -12,7 +12,7 @@ import { Panel } from '../components/panel';
 import { StatusAnnouncer } from '../components/status-announcer';
 import { SchemaExplorer } from '../data/SchemaExplorer';
 import { ResultMeta, ResultTable } from '../data/ResultTable';
-import { SqlEditor } from '../editor/SqlEditor';
+import { SqlEditor, type SqlEditorHandle } from '../editor/SqlEditor';
 import { downloadCsv } from '../../lib/csv';
 import { MAX_CSV_BYTES, planImport, type ImportPlan } from '../../lib/csvImport';
 import { formatDuration } from '../../lib/format';
@@ -43,6 +43,7 @@ export function ExploreLab({ onProgress }: { onProgress: () => void }) {
   const [importError, setImportError] = useState<string | null>(null);
   const [importBusy, setImportBusy] = useState(false);
   const fileInput = useRef<HTMLInputElement | null>(null);
+  const editor = useRef<SqlEditorHandle | null>(null);
   const snapshotTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -354,6 +355,20 @@ export function ExploreLab({ onProgress }: { onProgress: () => void }) {
               {running ? 'Menjalankan…' : 'Jalankan'}
             </Button>
             <Button
+              variant="ghost"
+              size="sm"
+              aria-label="Bersihkan editor SQL"
+              title="Kosongkan editor"
+              onClick={() => {
+                setSql('');
+                editor.current?.setValue('');
+                editor.current?.focus();
+              }}
+            >
+              <Eraser className="size-3.5" />
+              <span className="hidden sm:inline">Bersihkan</span>
+            </Button>
+            <Button
               variant="secondary"
               size="sm"
               disabled={!selected || selected.rows.length === 0}
@@ -374,6 +389,7 @@ export function ExploreLab({ onProgress }: { onProgress: () => void }) {
           </div>
           <div className="min-h-[180px] flex-1 overflow-hidden">
             <SqlEditor
+              ref={editor}
               value={sql}
               onChange={setSql}
               onRun={() => void run()}
