@@ -10,6 +10,7 @@ export interface WorkerState {
   status: Status;
   error: string | null;
   timeout: boolean;
+  refreshTables: () => Promise<void>;
 }
 
 /** Create a worker for one context (mission sandbox or explore project). */
@@ -20,6 +21,7 @@ export function useSqlWorker(seed: Seed | null): WorkerState {
     status: 'idle',
     error: null,
     timeout: false,
+    refreshTables: async () => undefined,
   });
   const seedKey = seed ? (seed.kind === 'bytes' ? `bytes:${seed.bytes.length}` : `sql:${seed.sql.length}`) : 'none';
 
@@ -42,18 +44,23 @@ export function useSqlWorker(seed: Seed | null): WorkerState {
           status: 'ready',
           error: null,
           timeout: false,
+          refreshTables: async () => {
+            const tables = await client.schema();
+            setState((prev) => ({ ...prev, tables }));
+          },
         });
       })
       .catch((error: unknown) => {
         if (cancelled) return;
         const message = error instanceof Error ? error.message : String(error);
-        setState({
+        setState((prev) => ({
+          ...prev,
           client: null,
           tables: [],
           status: 'error',
           error: message,
           timeout: error instanceof RuntimeError && error.code === 'TIMEOUT',
-        });
+        }));
       });
 
     return () => {

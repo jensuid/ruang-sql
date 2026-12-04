@@ -1,42 +1,35 @@
-# WAVE-PLAN — v1 (APPROVED 2026-12-04)
+# WAVE-PLAN — v1 (APPROVED, executed)
 
-Status: **APPROVED** — the human granted autonomous execution ("Lanjut otonom") at intake and
-review of plan + contracts afterward. Recorded in `UX-APPROVALS.md` and `OPEN-QUESTIONS.md`.
-Mode per wave: **INJECTION + sequential** (single agent; shared registries). No PAR claims.
+Status: **WAVES 1–3 COMPLETE** · mode per wave: INJECTION + sequential (single integrator).
+Approved at intake under the human autonomy grant (D-08); artifacts reviewed at G6.
 
-## Wave 1 — Foundation
+## Wave 1 — Foundation ✅
 
-| Order | Task | Depends | Mode | Est. sessions | Notes |
-|---|---|---|---|---|---|
-| 1 | T-01 Scaffold + design system | — | SEQ | 1 | build must be green before anything else |
-| 2 | T-02 Worker runtime | T-01 | SEQ | 1 | hard timeout via terminate/respawn |
-| 3 | T-03 Datasets + fixtures | T-01 | SEQ | 1 | deterministic seed |
-| 4 | T-04 Evaluator | T-02, T-03 | SEQ | 1 | expected = reference solution per fixture |
-| 5 | T-05 Persistence | T-01 | SEQ | 1 | idb schema frozen |
+| Order | Task | Depends | Status | Evidence |
+|---|---|---|---|---|
+| 1 | T-01 Scaffold + design system | — | DONE | `428e09c` · build green · token sheet `/?tokens` |
+| 2 | T-02 Worker runtime | T-01 | DONE | `3fc7f00` · 26 tests |
+| 3 | T-03 Datasets + fixtures | T-01 | DONE | `2da4a85` · 36 tests |
+| 4 | T-04 Evaluator | T-02, T-03 | DONE | `aa78f14` · 66 tests |
+| 5 | T-05 Persistence | T-01 | DONE | `e950410` · 79 tests |
 
-NEXT: T-01
-GATE: none between W1 tasks; wave report at the end of T-05.
+## Wave 2 — Mission Lab MVP ✅
 
-## Wave 2 — Mission Lab MVP
+| Order | Task | Depends | Status | Evidence |
+|---|---|---|---|---|
+| 6 | T-06 Shell + Home | T-01 | DONE | `28b1c74` |
+| 7 | T-07 Mission Lab core | T-02, T-06 | DONE | `28b1c74` · E2E |
+| 8 | T-08 Coach | T-04, T-07 | DONE | `28b1c74` · E2E pass + fail |
+| 9 | T-09 Six missions + progress | T-05, T-08 | DONE | `28b1c74` · content lint |
 
-| Order | Task | Depends | Mode | Est. sessions | Notes |
-|---|---|---|---|---|---|
-| 6 | T-06 Shell + Home | T-01 | SEQ | 1 | |
-| 7 | T-07 Mission Lab core | T-02, T-06 | SEQ | 1 | |
-| 8 | T-08 Coach | T-04, T-07 | SEQ | 1 | |
-| 9 | T-09 Six missions + progress | T-05, T-08 | SEQ | 1 | AC-06 evidence |
+## Wave 3 — Full path ✅
 
-NEXT: T-06
-GATE: **G5 visual review** after T-09 (screenshots) — human reviews look & feel before W3 content.
+| Order | Task | Depends | Status | Evidence |
+|---|---|---|---|---|
+| 10 | T-10 Missions 07–18 | T-09 | DONE | content lint over 3 fixtures |
+| 11 | T-11 Explore Lab | T-05, T-10 | DONE | E2E explore |
+| 12 | T-12 CSV import/export | T-11 | DONE | 16 CSV tests + E2E import/export |
+| 13 | T-13 Skill Map, My Work, QA | T-10, T-11, T-12 | DONE | frames + a11y/offline checks |
 
-## Wave 3 — Full path
-
-| Order | Task | Depends | Mode | Est. sessions | Notes |
-|---|---|---|---|---|---|
-| 10 | T-10 Missions 07–18 | T-09 | SEQ | 2 | content-heavy |
-| 11 | T-11 Explore Lab | T-05, T-10 | SEQ | 1 | |
-| 12 | T-12 CSV import/export | T-11 | SEQ | 1 | TA-07 |
-| 13 | T-13 Skill Map, My Work, QA | T-10, T-11, T-12 | SEQ | 1 | FINAL-VERIFICATION |
-
-NEXT: T-10
-GATE: **G6 release review** after T-13.
+NEXT: (none — wave 3 complete)
+GATE: **G6 release review** (human) — open.

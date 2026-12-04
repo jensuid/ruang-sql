@@ -1,48 +1,41 @@
 # TRACEABILITY — FR ↔ AC ↔ Task ↔ Test
 
-Status: `OPEN` → `DONE` only with in-session passing evidence (P02).
+Status: `DONE` only with in-session passing evidence (P02). Evidence: `QA-EVIDENCE.md`.
 
 | FR | Spec ref | ACs | Tasks | Tests | Status |
 |---|---|---|---|---|---|
-| FR-01 | L249 | AC-01 | T-06 | TA-08 | OPEN |
-| FR-02 | L250 | AC-01 | T-07 | TA-08 | OPEN |
-| FR-03 | L251 | AC-01 | T-03, T-07 | TA-01 | OPEN |
-| FR-04 | L252 | AC-02 | T-02, T-07 | TA-09 | OPEN |
-| FR-05 | L253 | AC-02, AC-03 | T-02, T-07 | TA-09 | OPEN |
-| FR-06 | L254 | AC-03, AC-10 | T-02 | TA-09 | OPEN |
-| FR-07 | L255 | AC-02, AC-05 | T-02, T-07 | TA-01 | OPEN |
-| FR-08 | L256 | AC-04 | T-04, T-08 | TA-01…TA-06 | OPEN |
-| FR-09 | L257 | AC-05 | T-04, T-08 | TA-01…TA-04 | OPEN |
-| FR-10 | L258 | AC-04 | T-08 | TA-01 | OPEN |
-| FR-11 | L259 | AC-04 | T-08 | TA-01 | OPEN |
-| FR-12 | L260 | — | T-10 | TA-04 | OPEN |
-| FR-13 | L261 | — | T-10 | TA-04 | OPEN |
-| FR-14 | L262 | AC-08 | T-05, T-09, T-13 | TA-08 | OPEN |
-| FR-15 | L263 | AC-08 | T-05, T-09 | TA-08 | OPEN |
-| FR-16 | L264 | AC-09 | T-11 | TA-01 | OPEN |
-| FR-17 | L265 | — | T-12 | TA-07 | OPEN |
-| FR-18 | L266 | AC-08 | T-05, T-11 | TA-08 | OPEN |
-| FR-19 | L267 | — | T-12 | TA-07 | OPEN |
-| FR-20 | L268 | — | T-11 | TA-08 | OPEN |
-| FR-21 | L269 | — | T-05, T-11 | TA-08 | OPEN |
-| FR-22 | L270 | — | T-10 | TA-04 | OPEN |
-| FR-23 | L271 | AC-05, AC-06 | T-03, T-04, T-09 | TA-01…TA-06 | OPEN |
-| FR-24 | L272 | AC-11 | T-01, T-06, T-13 | TA-10 | OPEN |
-| FR-25 | L273 | — | T-13 | TA-09 | OPEN |
-| FR-26 | L274 | — | — | — | DEFERRED (Q-09) |
-| FR-27 | L275 | — | — | — | DEFERRED (Q-09) |
+| FR-01 | L249 | AC-01 | T-06 | E2E home/resume | DONE |
+| FR-02 | L250 | AC-01 | T-07 | E2E mission brief | DONE |
+| FR-03 | L251 | AC-01 | T-03, T-07 | `sqlCore.test` introspect · E2E schema | DONE |
+| FR-04 | L252 | AC-02 | T-02, T-07 | `statements.test` · E2E Ctrl/⌘+Enter | DONE |
+| FR-05 | L253 | AC-02, AC-03 | T-02, T-07 | E2E timeout + recovery | DONE |
+| FR-06 | L254 | AC-03, AC-10 | T-02 | E2E reset after DELETE | DONE |
+| FR-07 | L255 | AC-02, AC-05 | T-02, T-07 | `sqlCore.test` caps · E2E result meta | DONE |
+| FR-08 | L256 | AC-04 | T-04, T-08 | `runCheck.test` · E2E check | DONE |
+| FR-09 | L257 | AC-05 | T-04, T-08 | `runCheck.test` diagnosis · E2E fail copy | DONE |
+| FR-10 | L258 | AC-04 | T-08 | E2E hint ladder | DONE |
+| FR-11 | L259 | AC-04 | T-08 | E2E solution/debrief | DONE |
+| FR-12 | L260 | — | T-10 | MissionLab prediction box | DONE |
+| FR-13 | L261 | — | T-10 | MissionLab micro quiz | DONE |
+| FR-14 | L262 | AC-08 | T-05, T-09, T-13 | `repositories.test` skill progress · SkillMap | DONE |
+| FR-15 | L263 | AC-08 | T-05, T-09 | `repositories.test` autosave · E2E reload | DONE |
+| FR-16 | L264 | AC-09 | T-11 | E2E Explore run | DONE |
+| FR-17 | L265 | — | T-12 | `csv.test` parse/plan · E2E import | DONE |
+| FR-18 | L266 | AC-08 | T-05, T-11 | `repositories.test` snapshot · E2E | DONE |
+| FR-19 | L267 | — | T-12 | `csv.test` neutralisation · E2E export | DONE |
+| FR-20 | L268 | — | T-11 | `repositories.test` CRUD · Explore saved list | DONE |
+| FR-21 | L269 | — | T-05, T-11 | `repositories.test` prune 50 · MyWork | DONE |
+| FR-22 | L270 | — | T-10 | m18 content lint + capstone check | DONE |
+| FR-23 | L271 | AC-05, AC-06 | T-03, T-04, T-09 | `runCheck.test` fixture-only · `missions.test` 3 fixtures | DONE |
+| FR-24 | L272 | AC-11 | T-01, T-06, T-13 | E2E mobile viewport · keyboard shortcuts | DONE |
+| FR-25 | L273 | — | T-13 | E2E zero third-party requests · self-hosted wasm/fonts | DONE |
+| FR-26 | L274 | — | — | — | DEFERRED (Q-09, P2) |
+| FR-27 | L275 | — | — | — | DEFERRED (Q-09, P2) |
 
-## Coverage checks
-
-**After planning (G2 substitute):**
-- FRs without ≥1 task: `FR-26`, `FR-27` only — both explicitly deferred by Q-09.
-- Tasks without an FR/NFR: none (T-01→FR-24/NFR-05, T-13→FR-25).
-- ACs without a task: none.
-
-**After Wave 2 (to be filled at T-09):** FR-01…FR-16, FR-23, FR-24 DONE with evidence.
-
-## Orphan / stale audit log
+## Orphan / stale audit
 
 | Date | Check | Result |
 |---|---|---|
 | 2026-12-04 | planning coverage | 25 of 27 FR mapped; 2 deferred by human default |
+| 2026-12-04 | implementation coverage | 25/25 mapped FR DONE with passing tests; 0 orphan tasks |
+| 2026-12-04 | fixtures pinned | dataset + hidden fixtures deterministic; regeneration requires DATASET_ID bump |

@@ -156,7 +156,12 @@ export interface PingMsg {
   id: string;
 }
 
-export type WorkerRequest = InitMsg | RunMsg | CheckMsg | ResetMsg | SnapshotMsg | PingMsg;
+export interface SchemaMsg {
+  type: 'schema';
+  id: string;
+}
+
+export type WorkerRequest = InitMsg | RunMsg | CheckMsg | ResetMsg | SnapshotMsg | PingMsg | SchemaMsg;
 
 export interface ReadyMsg {
   type: 'ready';
@@ -187,6 +192,12 @@ export interface PongMsg {
   id: string;
 }
 
+export interface SchemaResultMsg {
+  type: 'schemaResult';
+  id: string;
+  tables: TableInfo[];
+}
+
 export interface FailureMsg {
   type: 'failure';
   id: string;
@@ -200,4 +211,5 @@ export type WorkerResponse =
   | CheckResultMsg
   | SnapshotResultMsg
   | PongMsg
+  | SchemaResultMsg
   | FailureMsg;

@@ -59,6 +59,8 @@ export function MissionLab({
   const [announcement, setAnnouncement] = useState('');
   const [mobileTab, setMobileTab] = useState<MobileTab>('sql');
   const [panelTab, setPanelTab] = useState<'brief' | 'data'>('brief');
+  const [prediction, setPrediction] = useState<string | null>(null);
+  const [quizChoice, setQuizChoice] = useState<number | null>(null);
 
   const editor = useRef<SqlEditorHandle | null>(null);
   const autosaver = useRef<ReturnType<typeof createDraftAutosaver> | null>(null);
@@ -80,6 +82,8 @@ export function MissionLab({
     setHintsOpened(0);
     setSolutionOpen(false);
     setPassedHere(false);
+    setPrediction(null);
+    setQuizChoice(null);
     setSql('');
     if (repo) {
       void repo.getDraft(missionId).then((draft) => {
@@ -463,6 +467,44 @@ export function MissionLab({
         <div className={cn('min-h-0 flex-col gap-2', mobileTab === 'coach' ? 'flex' : 'hidden lg:flex')}>
           <Panel eyebrow="Coach" title="Konsep & bantuan" className="min-h-0 flex-1">
             <div className="space-y-4 px-3 py-3">
+              {mission.prediction && !result && (
+                <section className="rounded-md border border-info/30 bg-info-soft px-2.5 py-2">
+                  <p className="label-caps text-info">Sebelum menjalankan</p>
+                  <p className="mt-1 text-[12.5px] text-ink-2">{mission.prediction.prompt}</p>
+                  <div className="mt-1.5 flex flex-wrap gap-1.5">
+                    {mission.prediction.options.map((option) => (
+                      <button
+                        key={option}
+                        type="button"
+                        onClick={() => {
+                          setPrediction(option);
+                          void repo?.logEvent('mission_opened', {
+                            missionId,
+                            hintLevel: 0,
+                            ok: option === mission.prediction?.answer,
+                          });
+                        }}
+                        className={
+                          'rounded-full border px-2 py-0.5 text-[11.5px] ' +
+                          (prediction === option
+                            ? 'border-info/50 bg-surface text-info'
+                            : 'border-line text-ink-2 hover:bg-surface')
+                        }
+                      >
+                        {option}
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {prediction && result && (
+                <p className="rounded-md border border-line bg-surface-2 px-2.5 py-1.5 text-[12px] text-ink-2">
+                  Dugaanmu: <span className="font-medium">{prediction}</span>. Bandingkan dengan
+                  hasil yang terlihat.
+                </p>
+              )}
+
               <section>
                 <p className="label-caps">Konsep</p>
                 <p className="mt-1 text-[12.5px] leading-relaxed text-ink-2">
@@ -561,6 +603,43 @@ export function MissionLab({
                   </Button>
                 )}
               </section>
+
+              {mission.quiz && (
+                <section className="rounded-md border border-line bg-surface-2 px-2.5 py-2">
+                  <p className="label-caps">Cek konsep</p>
+                  <p className="mt-1 text-[12.5px] text-ink-2">{mission.quiz.question}</p>
+                  <div className="mt-1.5 space-y-1">
+                    {mission.quiz.options.map((option, index) => {
+                      const revealed = quizChoice !== null;
+                      const isChoice = quizChoice === index;
+                      return (
+                        <button
+                          key={option}
+                          type="button"
+                          disabled={revealed}
+                          onClick={() => setQuizChoice(index)}
+                          className={
+                            'block w-full rounded-md border px-2 py-1 text-left text-[12px] ' +
+                            (revealed && index === mission.quiz!.correct
+                              ? 'border-ok/40 bg-ok-soft text-ink'
+                              : revealed && isChoice
+                                ? 'border-warn/40 bg-warn-soft text-ink'
+                                : 'border-line bg-surface text-ink-2 hover:bg-surface-3')
+                          }
+                        >
+                          {option}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {quizChoice !== null && (
+                    <p className="mt-1.5 text-[12px] text-ink-2">
+                      {quizChoice === mission.quiz.correct ? 'Tepat. ' : 'Belum tepat. '}
+                      {mission.quiz.explain}
+                    </p>
+                  )}
+                </section>
+              )}
 
               {check?.verdict === 'pass' && (
                 <section className="rounded-md border border-line bg-surface-2 px-2.5 py-2">

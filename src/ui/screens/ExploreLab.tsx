@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Download, Play, RotateCcw, Save } from 'lucide-react';
+import { Download, FileUp, Play, RotateCcw, Save } from 'lucide-react';
 import { VISIBLE_SEED } from '../../content/datasets';
 import { useRepository } from '../../state/repository';
 import { useSqlWorker } from '../../state/useSqlWorker';
@@ -14,13 +14,14 @@ import { SchemaExplorer } from '../data/SchemaExplorer';
 import { ResultMeta, ResultTable } from '../data/ResultTable';
 import { SqlEditor } from '../editor/SqlEditor';
 import { downloadCsv } from '../../lib/csv';
+import { MAX_CSV_BYTES, planImport, type ImportPlan } from '../../lib/csvImport';
 import { formatDuration } from '../../lib/format';
 import { cn } from '../../lib/cn';
 
 export function ExploreLab({ onProgress }: { onProgress: () => void }) {
   const { repo } = useRepository();
   const [seed, setSeed] = useState<Seed | null>(null);
-  const { client, tables, status, error } = useSqlWorker(seed);
+  const { client, tables, status, error, refreshTables } = useSqlWorker(seed);
   const [sql, setSql] = useState('SELECT * FROM pelanggan LIMIT 10;');
   const [result, setResult] = useState<RunResult | null>(null);
   const [runError, setRunError] = useState<SqlError | null>(null);
@@ -31,6 +32,10 @@ export function ExploreLab({ onProgress }: { onProgress: () => void }) {
   const [title, setTitle] = useState('');
   const [tab, setTab] = useState<'schema' | 'saved'>('schema');
   const [saved, setSaved] = useState<{ id: string; title: string; sql: string }[]>([]);
+  const [plan, setPlan] = useState<ImportPlan | null>(null);
+  const [importError, setImportError] = useState<string | null>(null);
+  const [importBusy, setImportBusy] = useState(false);
+  const fileInput = useRef<HTMLInputElement | null>(null);
   const snapshotTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -124,6 +129,53 @@ export function ExploreLab({ onProgress }: { onProgress: () => void }) {
     return map;
   }, [tables]);
 
+  const readFile = useCallback(async (file: File) => {
+    setImportError(null);
+    if (file.size > MAX_CSV_BYTES) {
+      setImportError('Ukuran file melebihi 10 MB. Pecah file atau gunakan sebagian data.');
+      return;
+    }
+    try {
+      const text = await file.text();
+      const table =
+        file.name
+          .replace(/\.[^.]+$/, '')
+          .replace(/[^\p{L}\p{N}_]+/gu, '_')
+          .replace(/^_+|_+$/g, '') || 'impor';
+      setPlan(planImport(text, { table }));
+    } catch (err) {
+      setPlan(null);
+      setImportError(String(err instanceof Error ? err.message : err).replace('IMPORT: ', ''));
+    }
+  }, []);
+
+  const runImport = useCallback(async () => {
+    if (!client) {
+      setImportError('Mesin SQL belum siap. Tunggu sebentar lalu coba lagi.');
+      return;
+    }
+    if (!plan) return;
+    setImportBusy(true);
+    setImportError(null);
+    try {
+      const outcome = await client.run(plan.sql);
+      if (outcome.error) {
+        setImportError(outcome.error.message);
+        return;
+      }
+      await persistSnapshot();
+      await refreshTables();
+      await repo?.logEvent('csv_imported', { rowCount: plan.rows.length });
+      setAnnouncement(`Tabel ${plan.table} diimpor (${plan.rows.length} baris).`);
+      setSavedFlash(`Tabel ${plan.table} diimpor.`);
+      setPlan(null);
+    } catch (err) {
+      setImportError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setImportBusy(false);
+    }
+  }, [client, persistSnapshot, plan, refreshTables, repo]);
+
   const selected = result?.statements.at(-1) ?? null;
   const savedRecords = saved;
 
@@ -140,6 +192,21 @@ export function ExploreLab({ onProgress }: { onProgress: () => void }) {
         </div>
         <div className="flex items-center gap-2">
           {savedFlash && <Badge tone="ok">{savedFlash}</Badge>}
+          <Button variant="secondary" size="sm" onClick={() => fileInput.current?.click()}>
+            <FileUp className="size-3.5" /> Impor CSV
+          </Button>
+          <input
+            ref={fileInput}
+            type="file"
+            accept=".csv,text/csv,text/plain"
+            className="sr-only"
+            aria-label="Pilih file CSV"
+            onChange={(event) => {
+              const file = event.target.files?.[0];
+              if (file) void readFile(file);
+              event.target.value = '';
+            }}
+          />
           <Button variant="secondary" size="sm" onClick={() => setSaveOpen(true)}>
             <Save className="size-3.5" /> Simpan query
           </Button>
@@ -175,6 +242,79 @@ export function ExploreLab({ onProgress }: { onProgress: () => void }) {
             Batal
           </Button>
         </form>
+      )}
+
+      {plan && (
+        <section className="mx-4 mt-3 rounded-lg border border-line bg-surface p-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p className="label-caps">Pratinjau impor</p>
+              <p className="text-[13px] text-ink-2">
+                <span className="font-mono">{plan.table}</span> · {plan.rows.length} baris ·{' '}
+                {plan.header.length} kolom
+              </p>
+            </div>
+            <div className="flex gap-2">
+              <Button
+                variant="primary"
+                size="sm"
+                onClick={() => void runImport()}
+                disabled={importBusy || !client}
+              >
+                {importBusy ? 'Mengimpor…' : 'Impor tabel'}
+              </Button>
+              <Button variant="ghost" size="sm" onClick={() => setPlan(null)}>
+                Batal
+              </Button>
+            </div>
+          </div>
+          <div className="mt-2 max-h-48 overflow-auto rounded-md border border-line">
+            <table className="w-full text-[11.5px]">
+              <thead className="sticky top-0 bg-surface-2">
+                <tr>
+                  <th className="px-2 py-1 text-left font-medium text-muted">kolom</th>
+                  <th className="px-2 py-1 text-left font-medium text-muted">tipe</th>
+                  {plan.rows.slice(0, 3).map((_, index) => (
+                    <th key={index} className="px-2 py-1 text-left font-medium text-muted">
+                      baris {index + 1}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {plan.header.map((name, column) => (
+                  <tr key={name} className="border-t border-line">
+                    <td className="px-2 py-1 font-mono">{name}</td>
+                    <td className="px-2 py-1 text-muted">{plan.types[column]}</td>
+                    {plan.rows.slice(0, 3).map((row, index) => (
+                      <td key={index} className="max-w-40 truncate px-2 py-1 font-mono">
+                        {row[column] === '' ? 'NULL' : row[column]}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {plan.warnings.length > 0 && (
+            <ul className="mt-1.5 space-y-0.5">
+              {plan.warnings.map((warning) => (
+                <li key={warning} className="text-[11.5px] text-warn">
+                  {warning}
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="mt-1 text-[11px] text-muted">
+            Nilai kosong disimpan sebagai NULL. File tetap di perangkat ini.
+          </p>
+        </section>
+      )}
+
+      {importError && (
+        <p role="alert" className="mx-4 mt-2 rounded-md border border-err/30 bg-err-soft px-3 py-1.5 text-[12px] text-err">
+          Impor gagal: {importError}
+        </p>
       )}
 
       <div className="grid min-h-0 flex-1 gap-2 p-3 lg:grid-cols-[minmax(0,1fr)_minmax(260px,320px)]">

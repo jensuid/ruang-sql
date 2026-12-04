@@ -1,8 +1,8 @@
 # STATE — Ruang SQL · Interactive Learning Lab
 
 **Project:** `ruang-sql` (working title: Ruang SQL — Interactive Learning Lab)
-**Mode:** INJECTION
-**Phase:** C (planning complete) — implementation Wave 1, next T-01
+**Mode:** INJECTION (sequential, single integrator)
+**Phase:** Implementation complete (MVP + P1 data workflow) — **G6 review pending**
 **Updated:** 2026-12-04
 
 ## Pins (SHA-256)
@@ -11,32 +11,44 @@
 |---|---|---|
 | `ideas/Spec_Produk_Ruang_SQL_Interactive_Learning_Lab.md` | `bb557af3486e92be1aa9e4064dc9ab9a787a6452f4a54758fa3707393048cbdd` | Original, read-only |
 | `docs/spec/Spec_Produk_Ruang_SQL_Interactive_Learning_Lab.md` | `bb557af3486e92be1aa9e4064dc9ab9a787a6452f4a54758fa3707393048cbdd` | Byte-identical snapshot |
-| `docs/design/` | — | Empty: no design assets supplied (see Q-04) |
 | `CLAUDE.md` / `AGENTS.md` | `8f55794456f530796fb6e3b0fff65fceb8a4d857a3b58a0117e45a9658b188e5` | Verbatim RULES.md v1.0.0 |
+| `docs/design/DESIGN-SYSTEM.md` | `5e34…` (see git) | Human-approved direction, screenshots in `docs/design/frames/` |
 
 ## Tier
 
-**Proposal: L.** Evidence:
-- 27 FRs (FR-01…FR-27) over 9 functional areas; 11 P0 FRs, all UI-bearing.
-- 18 bespoke curriculum missions, each with brief, hints, solution, debrief, transfer task and ≥2 hidden fixtures (§6.1, §11.1).
-- Three independent subsystems: Worker SQL runtime + clone/reset, 7-layer evaluator, IndexedDB persistence.
-- 2 UI surfaces minimum for MVP (Mission Lab, Explore Lab) + Home/Skill Map/My Work.
-- 8 NFR categories incl. accessibility, offline resilience, mobile.
-- ~20 third-party packages (D7.1 approvals — see DEP-REGISTRY).
+**L** (27 FRs, 18 missions, 3 subsystems, UI-heavy, 8 NFR categories, ~28 packages).
+Evidence recorded at intake; plan approved under the autonomy grant (D-08).
 
-## Open questions
+## Decisions & gates
 
-- **Resolved 2026-12-04:** Q-01 stack + Tailwind/shadcn, Q-02 deps approved, Q-03 P0→full, Q-04 data-workbench.
-- Autonomy through G2 granted (D-08); G5/G6 reported at the end. Defaults for Q-05…Q-10 proceed.
+- Q-01…Q-04 answered 2026-12-04; Q-05…Q-10 defaults proceeded.
+- G2: plan + contracts accepted under the human's autonomy grant; artifacts committed before work.
+- G5: design direction approved by the human; frames captured as evidence (not re-reviewed yet).
+- G6: **pending** — release review by the human.
 
 ## Evidence ledger
 
 | Date | Commit | Note |
 |---|---|---|
-| 2026-12-04 | `chore: AIF init` | Scaffold + pins + registries |
+| 2026-12-04 | `596eb12` | AIF init: scaffold, pins, registries, intake |
+| 2026-12-04 | `428e09c` | T-01 scaffold + design tokens + self-hosted fonts |
+| 2026-12-04 | `3fc7f00` | T-02 worker runtime (26 tests) |
+| 2026-12-04 | `2da4a85` | T-03 dataset + hidden fixtures (36 tests) |
+| 2026-12-04 | `aa78f14` | T-04 layered evaluator (66 tests) |
+| 2026-12-04 | `e950410` | T-05 IndexedDB persistence (79 tests) |
+| 2026-12-04 | `28b1c74` | T-06…T-09 shell + lab + coach + 18 missions |
+| 2026-12-04 | _(this commit)_ | T-10…T-13 CSV, prediction/quiz, QA, docs |
+
+Final gate evidence: `pnpm typecheck` 0 · `pnpm test` 103/103 · `pnpm build` 0 ·
+`pnpm e2e` 7/7 · zero third-party network requests.
+
+## Open questions
+
+All intake questions resolved or defaulted. `SC-01` (NFR measurement recipes) and `SC-02`
+(fixture scope wording) remain **proposals** in SPEC-CHANGE.md; neither blocks MVP.
 
 ## Next
 
-1. Wave 1: T-01 scaffold → T-02 worker → T-03 datasets → T-04 evaluator → T-05 persistence.
-2. Wave 2: T-06…T-09 Mission Lab MVP, then G5 visual review.
-3. Wave 3: T-10…T-13 (18 missions, Explore Lab, CSV, QA) → G6.
+1. Human G6 review of the running app + screenshots.
+2. Optional P2 items (project export/import, recommendations) — parking lot.
+3. Address SC-01/SC-02 if the human accepts the proposed wording.

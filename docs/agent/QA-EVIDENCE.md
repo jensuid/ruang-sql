@@ -1,9 +1,30 @@
 # QA-EVIDENCE — Gate Evidence (D2)
 
-Format: `gate · date · command · result`. Paste raw output tails, never summaries.
-No row may be backfilled: re-run the command instead (D2.4).
+Format: `gate · date · command · result`. Raw tails only; no row is backfilled (D2.4).
+Environment: macOS (Intel), Node 24.19.0, pnpm 11.28.5, system Google Chrome.
 
 | Gate | Date | Command | Result |
 |---|---|---|---|
 | G0 intake | 2026-12-04 | `shasum -a 256 ideas/*.md docs/spec/*.md` | `bb557af3…48cbdd` for both — pins match |
 | G0 intake | 2026-12-04 | `shasum -a 256 CLAUDE.md AGENTS.md` | `8f557944…18e5` both — RULES.md verbatim |
+| G2 planning | 2026-12-04 | traceability audit (TRACEABILITY.md) | 25/27 FR mapped; FR-26/27 deferred by Q-09; 0 orphan tasks |
+| T-01 | 2026-12-04 | `pnpm build` | `✓ built in 703ms`; fonts emitted as local assets (no CDN) |
+| T-02 | 2026-12-04 | `pnpm test` | `Test Files 2 passed · Tests 26 passed` |
+| T-03 | 2026-12-04 | `pnpm test` | `Test Files 3 passed · Tests 36 passed` |
+| T-04 | 2026-12-04 | `pnpm test` | `Test Files 5 passed · Tests 66 passed` |
+| T-05 | 2026-12-04 | `pnpm test` | `Test Files 6 passed · Tests 79 passed` |
+| T-09 content lint | 2026-12-04 | `pnpm test` | `Test Files 7 passed · Tests 87 passed` (solutions run on 3 fixtures, column contract checked) |
+| T-12 CSV | 2026-12-04 | `vitest run src/lib/csv.test.ts` | `Tests 16 passed (16)` |
+| **G6 gate** | 2026-12-04 | `pnpm typecheck` | `tsc --noEmit` → exit 0, no output |
+| **G6 gate** | 2026-12-04 | `pnpm test` | `Test Files 8 passed (8)` · `Tests 103 passed (103)` |
+| **G6 gate** | 2026-12-04 | `pnpm build` | `✓ built in 6.55s`; chunks 400.51 kB / 392.47 kB (code-split; no >500 kB warning) |
+| **G6 gate** | 2026-12-04 | `pnpm e2e` | `10 passed (2.4m)` — journeys, AC-03 timeout, AC-07/10 reset, AC-08 reload, CSV import/export, zero third-party requests |
+| Visual evidence | 2026-12-04 | Playwright screenshots | 11 frames in `docs/design/frames/` (light, dark, mobile, idle/result/pass, explore, skills, work) |
+| Offline posture | 2026-12-04 | E2E request monitor | no request outside `127.0.0.1:5199`, `data:`, `blob:` during the flow |
+
+## Notes
+
+- The E2E suite runs against the **production preview** (`build && preview`), not the dev server, so
+  Vite's dependency-optimizer reload cannot mask a race.
+- Playwright uses `channel: 'chrome'` + system Chrome (D-007); no browser download is performed.
+- Unit tests use fake-indexeddb and a locally loaded sql.js wasm; no network is required.

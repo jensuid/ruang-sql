@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { BookOpen, Compass, FolderOpen, LayoutGrid, Moon, Sun, Target } from 'lucide-react';
 import { RepositoryProvider, useRepository } from './state/repository';
 import { useTheme } from './state/theme';
@@ -6,8 +6,13 @@ import { MISSIONS, getMission } from './content';
 import type { Attempt, SkillProgress } from './db/schema';
 import { Home } from './ui/screens/Home';
 import { Missions } from './ui/screens/Missions';
-import { MissionLab } from './ui/screens/MissionLab';
-import { ExploreLab } from './ui/screens/ExploreLab';
+// CodeMirror + sql.js-backed screens load on demand; the home/browse shell stays light.
+const MissionLab = lazy(() =>
+  import('./ui/screens/MissionLab').then((module) => ({ default: module.MissionLab })),
+);
+const ExploreLab = lazy(() =>
+  import('./ui/screens/ExploreLab').then((module) => ({ default: module.ExploreLab })),
+);
 import { SkillMap } from './ui/screens/SkillMap';
 import { MyWork } from './ui/screens/MyWork';
 import { TooltipProvider } from './ui/components/tooltip';
@@ -183,6 +188,13 @@ function Shell() {
         </nav>
 
         <main id="main" className="min-h-0 flex-1">
+          <Suspense
+            fallback={
+              <div className="flex h-full items-center justify-center text-[13px] text-muted">
+                Menyiapkan lab…
+              </div>
+            }
+          >
           {view === 'home' && (
             <Home
               attempts={attempts}
@@ -215,6 +227,7 @@ function Shell() {
             />
           )}
           {view === 'work' && <MyWork onProgress={refresh} />}
+          </Suspense>
         </main>
       </div>
 

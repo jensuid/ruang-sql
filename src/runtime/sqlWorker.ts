@@ -80,6 +80,10 @@ ctx.onmessage = (event: MessageEvent<WorkerRequest>) => {
           post({ type: 'pong', id: msg.id });
           return;
         }
+        case 'schema': {
+          post({ type: 'schemaResult', id: msg.id, tables: introspect(requireSession()) });
+          return;
+        }
         case 'check': {
           if (!SQL) throw new Error('sql.js not ready');
           const result = runCheck({ sql: msg.sql, spec: msg.spec, SQL, limits });

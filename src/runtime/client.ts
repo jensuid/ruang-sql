@@ -91,6 +91,17 @@ export class SqlWorkerClient {
     });
   }
 
+  /** Re-read schema after DDL (e.g. a CSV import). */
+  async schema(): Promise<TableInfo[]> {
+    return this.enqueue(async () => {
+      await this.ensureReady();
+      const response = await this.send({ type: 'schema', id: this.nextId() });
+      const tables = (response as { tables: TableInfo[] }).tables;
+      this.tables = tables;
+      return tables;
+    });
+  }
+
   /** Capture the current session database; also becomes the recovery point. */
   async snapshot(): Promise<Uint8Array> {
     return this.enqueue(async () => {

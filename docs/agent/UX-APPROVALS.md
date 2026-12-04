@@ -3,12 +3,12 @@
 | Frame | Date | Approver | Design revision |
 |---|---|---|---|
 | `DP-01` Design system / "Data workbench" direction | 2026-12-04 | human (Q-04 answer) | v1 — `docs/design/DESIGN-SYSTEM.md` |
-| `DP-02` Home / Continue | 2026-12-04 | human (autonomy grant, review at end) | v1 |
-| `DP-03` Mission Lab | 2026-12-04 | human (autonomy grant, review at end) | v1 |
-| `DP-04` Explore Lab | 2026-12-04 | human (autonomy grant, review at end) | v1 |
-| `DP-05` Skill Map | 2026-12-04 | human (autonomy grant, review at end) | v1 |
-| `DP-06` My Work | 2026-12-04 | human (autonomy grant, review at end) | v1 |
+| `DP-02` Home / Continue | 2026-12-04 | human (autonomy grant, G6 review pending) | v1 — `docs/design/frames/home-light.png`, `home-dark.png` |
+| `DP-03` Mission Lab | 2026-12-04 | human (autonomy grant, G6 review pending) | v1 — `mission-idle.png`, `mission-result.png`, `mission-pass.png`, `mission-mobile.png` |
+| `DP-04` Explore Lab | 2026-12-04 | human (autonomy grant, G6 review pending) | v1 — `explore.png` |
+| `DP-05` Skill Map | 2026-12-04 | human (autonomy grant, G6 review pending) | v1 — `skills.png` |
+| `DP-06` My Work | 2026-12-04 | human (autonomy grant, G6 review pending) | v1 — `work.png` |
 
 **Note:** the human chose the visual direction and granted autonomous execution with a review of the
-artifacts at the end ("Lanjut otonom"). Screenshots are the evidence for this approval and are
-attached to the final report; a G5 visual review still applies if the human wants changes.
+artifacts at the end ("Lanjut otonom"). The captured frames in `docs/design/frames/` are the visual
+evidence for G5; the G6 review is where the human accepts or asks for changes.

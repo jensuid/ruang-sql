@@ -13,3 +13,6 @@ Format: `D-xx · date · context · decision · refs`. Only non-obvious calls; s
 | `D-07` | 2026-12-04 | npm cache in `~/.npm` is not writable by this user | Use project-local pnpm store `.pnpm-store/`; never `sudo chown` home caches | D-06 |
 | `D-08` | 2026-12-04 | Human grants autonomous execution from planning through implementation, with a final review of plan + result | Proceed without per-task confirmation; G5/G6 become *review* gates reported at the end; the approval itself is recorded in OPEN-QUESTIONS and UX-APPROVALS. Nothing else is relaxed — no new deps, no spec edits, no gate soft-pass | Human answer (Q autonomy) |
 | `D-09` | 2026-12-04 | Explanations in the app are Bahasa Indonesia, code/docs English | UI copy ID; docs, comments, commits EN | D8.3, DEC-08 |
+| `D-10` | 2026-12-04 | Main bundle exceeded 500 kB with CodeMirror eager-loaded | Mission Lab and Explore Lab are `React.lazy` chunks; shell stays eager | §NFR-02 |
+| `D-11` | 2026-12-04 | Evaluator needs `probeSql` to re-run a plan after learner DDL | Contract amended v1 → v1.1 (additive) and documented in both contract files | D7.5 |
+| `D-12` | 2026-12-04 | CSV decimal commas are ambiguous (`1.250,5`) | Only dot decimals infer REAL; comma decimals stay TEXT and are shown in preview | §8.5 |
