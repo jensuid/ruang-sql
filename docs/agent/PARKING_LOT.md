@@ -10,6 +10,6 @@ Format: `idea · why not now · suggest (SPEC-CHANGE / backlog / never)`.
 | Leaderboards / competition | Contradicts learning principles (§3.5 L179) | never |
 | Teacher/class dashboard | Explicitly not MVP (§3.2 L154) | backlog |
 | Dataset marketplace, adaptive tutor, community content | §12.2 P2 | backlog |
-| Project package export/import | FR-26 is P2 (Q-09) | backlog |
-| Skill recommendations | FR-27 is P2 (Q-09) | backlog |
+| ~~Project package export/import~~ | Implemented 2026-12-04 (T-14) | done |
+| ~~Skill recommendations~~ | Implemented 2026-12-04 (T-15) | done |
 | Server-side SQL execution | Security non-goal (§9 NFR-03) | never |

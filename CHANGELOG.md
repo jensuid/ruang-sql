@@ -2,6 +2,24 @@
 
 All notable changes to Ruang SQL. Format loosely follows Keep a Changelog; versions are the app's.
 
+## [0.2.0] — 2026-12-04
+
+### Added
+
+- **Project package export/import (FR-26)** — a portable JSON file with the SQLite snapshot (base64,
+  SQLite-magic validated), saved queries and metadata. Import validates format/version/size, shows a
+  summary, then restores snapshot + queries atomically. Export/import feedback goes through the same
+  live-region channel.
+- **Skill-based recommendations (FR-27)** — Home ranks up to three missions from the capability
+  profile: skills attempted but never passed independently first, then low-confidence, then untouched;
+  independent missions are excluded and each row states why it was suggested.
+- 15 new tests (10 package validation + 5 recommendation, plus repository restore and 3 E2E).
+
+### Fixed
+
+- E1/round-2 feedback: navigation rail 176 px; coach panel no longer clips when resized; display
+  family unified with the UI family.
+
 ## [0.1.0] — 2026-12-04
 
 First accepted MVP (G6 accepted by the human, “sudah ok semua”).
@@ -40,7 +58,7 @@ First accepted MVP (G6 accepted by the human, “sudah ok semua”).
 - Cross-browser (Firefox/Safari) unverified — Playwright browsers unavailable on the build host
   (macOS 13); Chrome is the evidenced browser.
 - CSV decimal commas are read as TEXT (ambiguous separator not guessed).
-- `Project export/import` (FR-26) and `skill recommendations` (FR-27) are deferred (P2).
+- Cloud sync, AI tutor and dataset marketplace remain out of scope (spec §3.5).
 - Telemetry is local-only and has no viewer UI.
 
 ### Deferred / parked

@@ -29,5 +29,7 @@ Each row: `check · gate · evidence · fresh?` — `fresh?` must be `yes` (re-r
 | Accent palette system per E2, no orange default | G6 | 4 palettes × light/dark, contrast audit ALL PASS | yes |
 | Table surface identity per E3 | G6 | captioned result card + schema table cards; frames | yes |
 | Resizable panels per P1 | G6 | `layout.spec` 3 tests: drag, keyboard, reset | yes |
+| FR-26 project package round-trip | G6 | `project.spec`: export → reset → import → snapshot queryable | yes |
+| FR-27 recommendations | G6 | `recommend.test` + `recommend.spec` | yes |
 
 **Verdict:** MVP acceptance criteria AC-01…AC-12 are evidenced. **G6 accepted by the human on 2026-12-04** (“sudah ok semua”); no further changes requested in that round.

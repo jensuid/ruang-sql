@@ -29,13 +29,13 @@ Status: `DONE` only with in-session passing evidence (P02). Evidence: `QA-EVIDEN
 | FR-23 | L271 | AC-05, AC-06 | T-03, T-04, T-09 | `runCheck.test` fixture-only · `missions.test` 3 fixtures | DONE |
 | FR-24 | L272 | AC-11 | T-01, T-06, T-13 | `a11y.spec` keyboard-only journey + markup audit · mobile frame | DONE |
 | FR-25 | L273 | — | T-13 | E2E zero third-party requests · dist scan: no CDN asset URLs · self-hosted wasm/fonts | DONE |
-| FR-26 | L274 | — | — | — | DEFERRED (Q-09, P2) |
-| FR-27 | L275 | — | — | — | DEFERRED (Q-09, P2) |
+| FR-26 | L274 | — | T-14 | `projectPackage.test` + `project.spec` (export → reset → import → query) | DONE |
+| FR-27 | L275 | — | T-15 | `recommend.test` + `recommend.spec` | DONE |
 
 ## Orphan / stale audit
 
 | Date | Check | Result |
 |---|---|---|
 | 2026-12-04 | planning coverage | 25 of 27 FR mapped; 2 deferred by human default |
-| 2026-12-04 | implementation coverage | 25/25 mapped FR DONE with passing tests; 0 orphan tasks |
+| 2026-12-04 | implementation coverage | 27/27 FR DONE with passing tests; 0 orphan tasks |
 | 2026-12-04 | fixtures pinned | dataset + hidden fixtures deterministic; regeneration requires DATASET_ID bump |

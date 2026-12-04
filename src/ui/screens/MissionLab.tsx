@@ -150,7 +150,11 @@ export function MissionLab({
   }, []);
 
   const runQuery = useCallback(async () => {
-    if (!client || running) return;
+    if (!client) {
+      announce('Mesin SQL masih disiapkan. Coba lagi sebentar.');
+      return;
+    }
+    if (running) return;
     setRunning(true);
     announce('Menjalankan query.');
     try {

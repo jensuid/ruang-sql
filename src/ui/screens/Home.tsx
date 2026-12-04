@@ -1,5 +1,7 @@
-import { ArrowRight, Compass, LayoutGrid, Target } from 'lucide-react';
+import { useMemo } from 'react';
+import { ArrowRight, Compass, LayoutGrid, Sparkles, Target } from 'lucide-react';
 import { MISSIONS, SKILLS, getMission, missionSkills } from '../../content';
+import { recommendMissions } from '../../content/recommend';
 import type { Attempt, SkillProgress } from '../../db/schema';
 import type { MissionStatus } from '../../App';
 import { Badge } from '../components/badge';
@@ -29,6 +31,10 @@ export function Home({
   const passed = MISSIONS.filter((m) => statuses.get(m.id) !== 'none');
   const next = MISSIONS.find((m) => statuses.get(m.id) === 'none') ?? MISSIONS[0]!;
   const resume = lastMissionId ? getMission(lastMissionId) : undefined;
+  const recommendations = useMemo(
+    () => (progress.length === 0 ? [] : recommendMissions(MISSIONS, progress, statuses, 3)),
+    [progress, statuses],
+  );
   const independent = attempts.filter(
     (a) => a.status === 'pass' && a.hintsUsed === 0 && !a.solutionOpened,
   ).length;
@@ -107,6 +113,32 @@ export function Home({
             </Card>
           </div>
         </div>
+
+        {recommendations.length > 0 && (
+          <section className="mt-4 rounded-lg border border-line bg-surface p-4">
+            <div className="flex items-center gap-2">
+              <Sparkles className="size-4 text-accent" aria-hidden />
+              <h2 className="text-[14px] font-medium">Disarankan berikutnya</h2>
+              <span className="text-[11.5px] text-muted">dari skill yang belum stabil</span>
+            </div>
+            <ul className="mt-2 divide-y divide-line">
+              {recommendations.map(({ mission, reason }) => (
+                <li key={mission.id} className="flex flex-wrap items-center gap-3 py-2">
+                  <span className="w-7 shrink-0 font-mono text-[12px] text-muted">
+                    {String(mission.order).padStart(2, '0')}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[13px] font-medium">{mission.title}</span>
+                    <span className="block text-[11.5px] text-muted">{reason}</span>
+                  </span>
+                  <Button variant="ghost" size="sm" onClick={() => onStart(mission.id)}>
+                    Latih <ArrowRight className="size-3.5" />
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <div className="mt-4 grid gap-4 sm:grid-cols-3">
           <Card className="p-4">

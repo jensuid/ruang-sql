@@ -209,3 +209,42 @@ describe('storage errors', () => {
     expect(error).toBeInstanceOf(Error);
   });
 });
+
+describe('project package persistence', () => {
+  it('exports and restores snapshot plus queries', async () => {
+    const repo = await fresh();
+    await repo.ensureDefaultProject();
+    await repo.saveSnapshot(new Uint8Array([83, 81, 76, 105]));
+    await repo.saveQuery({ projectId: 'default', title: 'Satu', sql: 'SELECT 1', notes: '' });
+
+    const exported = await repo.exportProject();
+    expect(exported.queries).toHaveLength(1);
+    expect(Array.from(exported.project.snapshot!)).toEqual([83, 81, 76, 105]);
+
+    await repo.deleteProject('default');
+    await repo.ensureDefaultProject();
+    expect(await repo.listQueries()).toHaveLength(0);
+
+    await repo.restoreProject({
+      snapshot: new Uint8Array([1, 2, 3]),
+      importedTables: ['baru'],
+      queries: [
+        { title: 'Pulih', sql: 'SELECT 2', notes: 'n' },
+        { title: 'Pulih 2', sql: 'SELECT 3', notes: '' },
+      ],
+    });
+
+    const project = await repo.getProject();
+    expect(Array.from(project!.snapshot!)).toEqual([1, 2, 3]);
+    expect(project?.importedTables).toEqual(['baru']);
+    const queries = await repo.listQueries();
+    expect(queries).toHaveLength(2);
+    expect(queries.map((q) => q.title).sort()).toEqual(['Pulih', 'Pulih 2']);
+
+    // Restoring again replaces rather than appends.
+    await repo.restoreProject({ snapshot: null, importedTables: [], queries: [] });
+    expect(await repo.listQueries()).toHaveLength(0);
+    expect((await repo.getProject())?.snapshot).toBeNull();
+    repo.close();
+  });
+});

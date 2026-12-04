@@ -79,6 +79,8 @@ export type EventName =
   | 'query_saved'
   | 'csv_imported'
   | 'csv_exported'
+  | 'project_exported'
+  | 'project_imported'
   | 'project_reset';
 
 export interface EventRecord {

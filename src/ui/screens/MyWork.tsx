@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
-import { AlertTriangle, FileDown, Trash2 } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { AlertTriangle, FileDown, FileUp, Trash2 } from 'lucide-react';
 import { useRepository } from '../../state/repository';
 import type { QueryRun, SavedQuery } from '../../db/schema';
 import { Badge } from '../components/badge';
@@ -7,6 +7,13 @@ import { Button } from '../components/button';
 import { ConfirmDialog } from '../components/dialog';
 import { Panel } from '../components/panel';
 import { formatDuration, formatNumber } from '../../lib/format';
+import {
+  decodePackage,
+  encodePackage,
+  serialisePackage,
+  snapshotBytes,
+  type ProjectPackage,
+} from '../../lib/projectPackage';
 
 export function MyWork({ onProgress }: { onProgress: () => void }) {
   const { repo } = useRepository();
@@ -14,6 +21,9 @@ export function MyWork({ onProgress }: { onProgress: () => void }) {
   const [runs, setRuns] = useState<QueryRun[]>([]);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [flash, setFlash] = useState<string | null>(null);
+  const [pending, setPending] = useState<ProjectPackage | null>(null);
+  const [importError, setImportError] = useState<string | null>(null);
+  const fileInput = useRef<HTMLInputElement | null>(null);
 
   const load = useCallback(async () => {
     if (!repo) return;
@@ -33,6 +43,64 @@ export function MyWork({ onProgress }: { onProgress: () => void }) {
     },
     [load, onProgress, repo],
   );
+
+  const exportProject = useCallback(async () => {
+    if (!repo) return;
+    const { project, queries } = await repo.exportProject();
+    const pkg = encodePackage({
+      name: project.name,
+      importedTables: project.importedTables,
+      snapshot: project.snapshot,
+      queries: queries.map((query) => ({
+        title: query.title,
+        sql: query.sql,
+        notes: query.notes,
+      })),
+    });
+    const blob = new Blob([serialisePackage(pkg)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = `ruang-sql-project-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    URL.revokeObjectURL(url);
+    await repo.logEvent('project_exported', { rowCount: queries.length });
+    setFlash(`Paket proyek diekspor (${queries.length} query).`);
+  }, [repo]);
+
+  const readPackageFile = useCallback(async (file: File) => {
+    setImportError(null);
+    try {
+      const text = await file.text();
+      setPending(decodePackage(text));
+    } catch (error) {
+      setPending(null);
+      setImportError(error instanceof Error ? error.message : String(error));
+    }
+  }, []);
+
+  const importProject = useCallback(async () => {
+    if (!repo || !pending) return;
+    try {
+      await repo.restoreProject({
+        snapshot: snapshotBytes(pending),
+        importedTables: pending.project.importedTables,
+        queries: pending.queries,
+      });
+      await repo.logEvent('project_imported', { rowCount: pending.queries.length });
+      setFlash(
+        `Paket dipulihkan: ${pending.queries.length} query dan database ${pending.snapshot ? 'dipulihkan' : 'kosong'}.`,
+      );
+      setPending(null);
+      await load();
+      onProgress();
+    } catch (error) {
+      setImportError(error instanceof Error ? error.message : String(error));
+      setPending(null);
+    }
+  }, [load, onProgress, pending, repo]);
 
   const resetProject = useCallback(async () => {
     await repo?.deleteProject('default');
@@ -147,20 +215,71 @@ export function MyWork({ onProgress }: { onProgress: () => void }) {
                 <Button variant="secondary" size="sm" onClick={() => setConfirmOpen(true)}>
                   <Trash2 className="size-3.5" /> Reset proyek lokal
                 </Button>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => {
-                    setFlash('Ekspor paket proyek tersedia pada tahap berikutnya (FR-26).');
-                  }}
-                >
-                  <FileDown className="size-3.5" /> Ekspor proyek (P2)
+                <Button variant="secondary" size="sm" onClick={() => void exportProject()}>
+                  <FileDown className="size-3.5" /> Ekspor proyek
                 </Button>
+                <Button variant="secondary" size="sm" onClick={() => fileInput.current?.click()}>
+                  <FileUp className="size-3.5" /> Impor proyek
+                </Button>
+                <input
+                  ref={fileInput}
+                  type="file"
+                  accept="application/json,.json"
+                  className="sr-only"
+                  aria-label="Pilih paket proyek (.json)"
+                  onChange={(event) => {
+                    const file = event.target.files?.[0];
+                    if (file) void readPackageFile(file);
+                    event.target.value = '';
+                  }}
+                />
               </div>
             </div>
           </div>
         </section>
       </div>
+
+      {importError && (
+        <p role="alert" className="mx-5 mt-3 rounded-md border border-err/30 bg-err-soft px-3 py-1.5 text-[12px] text-err sm:mx-8">
+          Impor gagal: {importError}
+        </p>
+      )}
+
+      <ConfirmDialog
+        open={pending !== null}
+        title="Pulihkan paket proyek?"
+        description="Snapshot database dan query tersimpan saat ini akan diganti dengan isi paket. Draft misi dan progres skill tidak berubah."
+        confirmLabel="Pulihkan"
+        onOpenChange={(open) => {
+          if (!open) setPending(null);
+        }}
+        onConfirm={() => void importProject()}
+      >
+        {pending && (
+          <dl className="mt-3 space-y-1 rounded-md border border-line bg-surface-2 px-3 py-2 text-[12px]">
+            <div className="flex justify-between gap-3">
+              <dt className="text-muted">Nama proyek</dt>
+              <dd className="font-medium">{pending.project.name}</dd>
+            </div>
+            <div className="flex justify-between gap-3">
+              <dt className="text-muted">Query tersimpan</dt>
+              <dd className="num">{pending.queries.length}</dd>
+            </div>
+            <div className="flex justify-between gap-3">
+              <dt className="text-muted">Snapshot database</dt>
+              <dd className="num">
+                {pending.snapshot
+                  ? `${Math.round((snapshotBytes(pending)?.byteLength ?? 0) / 1024)} KB`
+                  : 'tidak ada'}
+              </dd>
+            </div>
+            <div className="flex justify-between gap-3">
+              <dt className="text-muted">Tabel impor</dt>
+              <dd className="num">{pending.project.importedTables.length}</dd>
+            </div>
+          </dl>
+        )}
+      </ConfirmDialog>
 
       <ConfirmDialog
         open={confirmOpen}

@@ -2,7 +2,7 @@
 
 **Project:** `ruang-sql` (working title: Ruang SQL — Interactive Learning Lab)
 **Mode:** INJECTION (sequential, single integrator)
-**Phase:** Design accepted (G5) + release accepted (G6, “sudah ok semua”, 2026-12-04)
+**Phase:** 0.2.0 — P2 complete (FR-26/27), design + release accepted
 **Updated:** 2026-12-04
 
 ## Pins (SHA-256)
@@ -40,7 +40,7 @@ Evidence recorded at intake; plan approved under the autonomy grant (D-08).
 | 2026-12-04 | _(this commit)_ | T-10…T-13 CSV, prediction/quiz, QA, docs |
 
 Final gate evidence: `pnpm typecheck` 0 · `pnpm test` 103/103 · `pnpm build` 0 ·
-`pnpm e2e` 23/23 · `pnpm check:contrast` ALL PASS (4 palettes × 2 themes) · zero third-party requests.
+`pnpm e2e` 26/26 · `pnpm check:contrast` ALL PASS (4 palettes × 2 themes) · zero third-party requests.
 
 ## Open questions
 
@@ -56,5 +56,5 @@ All intake questions resolved or defaulted. `SC-01` (NFR measurement recipes) an
 
 1. Add a git remote and push — CI (typecheck/test/build/contrast/E2E) runs unchanged.
 2. Cross-browser E2E (Firefox/WebKit) on a host that supports those browsers.
-3. Optional P2: FR-26 project export/import, FR-27 recommendations.
-4. Decide SC-01/SC-02 (spec owner).
+3. Decide SC-01/SC-02 (spec owner).
+4. Out of scope: cloud sync, AI tutor, telemetry viewer.

@@ -34,12 +34,13 @@ Toolchain rules for this repo: **pnpm** for JavaScript, **uv** for any Python (s
 | 18 missions across 5 phases, incl. capstone | done |
 | Explore Lab: free SQL, persistent sandbox, saved queries, history, CSV import/export | done |
 | Skill map, My Work, autosaved drafts, resume-last-mission | done |
+| Project package export/import + skill-based recommendations | done |
 | Timeout/cancel with worker kill + recovery, output caps | done |
 | Accessibility: landmarks, live regions, keyboard shortcuts, focus rings, mobile tabs | done |
 | Offline-capable: self-hosted fonts, self-hosted wasm, zero third-party requests | done |
 
-Deferred by the spec itself: project package export/import (FR-26) and skill recommendations
-(FR-27) — both P2, recorded in `PARKING_LOT.md`.
+Project portability (FR-26) and skill recommendations (FR-27) are implemented: export a package from
+My Work, import it on another profile, and Home suggests practice based on weak skills.
 
 ## How the learning loop works
 

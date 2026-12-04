@@ -66,6 +66,8 @@ test.describe('accessibility', () => {
     await expect(
       page.getByRole('heading', { level: 1, name: /Siapa saja pelanggan/ }),
     ).toBeVisible();
+    // The worker must be ready before the keyboard shortcut can run anything.
+    await expect(page.getByText(/tabel siap/)).toBeVisible();
 
     const reachedEditor = await tabUntil(
       page,

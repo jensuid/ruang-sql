@@ -56,17 +56,16 @@ Evidence index: `docs/agent/QA-EVIDENCE.md`. Release ledger: `docs/agent/FINAL-V
 - No service worker: "offline" means no CDN dependency and no third-party requests, not full PWA.
 - Storage is per browser profile; clearing site data deletes drafts/progress/snapshots (the UI says so).
 - Telemetry records locally but there is no viewer.
-- FR-26/FR-27 are parked, not implemented.
+- Cloud sync, AI tutor and dataset marketplace remain out of scope (spec §3.5).
 
 ## 7. If you continue
 
 1. Add a remote and push; CI is ready in `.github/workflows/ci.yml`.
 2. Cross-browser job: run the same E2E on Firefox/WebKit on a newer host.
-3. P2: FR-26 project export/import (pack snapshot + saved queries), FR-27 recommendations from
-   `skillProgress`.
+3. P2 shipped: project packages (FR-26) and recommendations (FR-27).
 4. Spec proposals `SC-01` (NFR measurement recipes) and `SC-02` (fixture scope) await a decision.
 
 ## 8. Release
 
-- Version: `0.1.0` (`package.json`), tag `v0.1.0`.
+- Version: `0.2.0` (`package.json`), tags `v0.1.0` + `v0.2.0`.
 - Accepted by the human on 2026-12-04 (G6), recorded in `docs/agent/UX-APPROVALS.md`.

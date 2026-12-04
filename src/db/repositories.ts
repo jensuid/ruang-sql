@@ -208,6 +208,43 @@ export class Repository {
     );
   }
 
+  /** Everything needed to build a portable package (FR-26). */
+  async exportProject(): Promise<{ project: Project; queries: SavedQuery[] }> {
+    const project = (await this.getProject()) ?? (await this.ensureDefaultProject());
+    return { project, queries: await this.listQueries() };
+  }
+
+  /** Restore a package: replace the snapshot and the saved queries atomically. */
+  async restoreProject(input: {
+    snapshot: Uint8Array | null;
+    importedTables: string[];
+    queries: { title: string; sql: string; notes: string }[];
+  }): Promise<void> {
+    const project = (await this.getProject()) ?? (await this.ensureDefaultProject());
+    const existing = await this.listQueries();
+    const now = Date.now();
+    const tx = this.db.transaction(['projects', 'savedQueries'], 'readwrite');
+    for (const query of existing) void tx.objectStore('savedQueries').delete(query.id);
+    for (const query of input.queries) {
+      void tx.objectStore('savedQueries').put({
+        id: id(),
+        projectId: DEFAULT_PROJECT_ID,
+        title: query.title,
+        sql: query.sql,
+        notes: query.notes,
+        createdAt: now,
+        updatedAt: now,
+      });
+    }
+    void tx.objectStore('projects').put({
+      ...project,
+      snapshot: input.snapshot,
+      importedTables: input.importedTables,
+      updatedAt: now,
+    });
+    await tx.done;
+  }
+
   /* --------------------------- saved queries ---------------------------- */
 
   async saveQuery(

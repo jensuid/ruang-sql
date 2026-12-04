@@ -108,8 +108,17 @@ neutralisation on export (`= + - @`, tab, CR), tests for TA-07.
 Skill grid with 4-step meters, My Work listing, keyboard/mobile audit, offline reload check,
 visual QA screenshots for every frame, FINAL-VERIFICATION fill.
 
-## Deferred (P2, Q-09)
-FR-26 project portability · FR-27 skill recommendations.
+### T-14 · Project package export/import — FR-26
+Build a portable JSON package (snapshot base64 + saved queries + metadata), validate on import
+(magic bytes, version, size), replace the project atomically, and surface a summary dialog.
+Tests: `projectPackage.test`, `repositories.test`, `project.spec`.
+
+### T-15 · Skill recommendations — FR-27
+Rank missions from `SkillProgress` (weak/assisted/untouched skills first, independent excluded) and
+surface the top three on Home with a reason. Tests: `recommend.test`, `recommend.spec`.
+
+## Deferred (nothing blocking)
+- Cloud sync, AI tutor, dataset marketplace (spec §3.5 non-goals / §12.2 P2 expansion).
 
 ## Dependency DAG
 

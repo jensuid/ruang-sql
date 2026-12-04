@@ -31,7 +31,9 @@ Environment: macOS (Intel), Node 24.19.0, pnpm 11.28.5, system Google Chrome.
 | Coach shrink-safety | 2026-12-04 | `layout.spec` | at minimum pane width: no descendant paints past the panel; page overflow ≤1 px |
 | Palette contrast | 2026-12-04 | `pnpm check:contrast` | 4 palettes × 2 themes → `ALL PASS` (teal/indigo/plum/forest) |
 | Resizable panes | 2026-12-04 | `layout.spec` | drag left panel +70 px, keyboard −32 px, coach +60 px, editor +60 px, double-click resets to 300 px |
-| Full E2E suite | 2026-12-04 | `pnpm e2e` | **23 passed** (journeys, AC-03/07/08/10, a11y, perf, layout, CSV, privacy) |
+| FR-26 package round-trip | 2026-12-04 | `project.spec` | export → reset → import → imported table queryable again (2 rows), saved query restored |
+| FR-27 recommendations | 2026-12-04 | `recommend.test` (5) + `recommend.spec` | weak/assisted/untouched ordering, independent excluded, Home list after a pass |
+| Full E2E suite | 2026-12-04 | `pnpm e2e` | **26 passed (2.7m)** (journeys, AC-03/07/08/10, a11y, perf, layout, CSV, privacy, package, recommendations) |
 | Cross-browser | 2026-12-04 | `playwright install firefox` | **not verified on this host**: Chromium and Firefox builds are unsupported on macOS 13. NFR-07 is Chrome-only evidence; recorded as a limitation, not a pass |
 
 ## Notes

@@ -1,4 +1,7 @@
-# CONTRACT — DATA SCHEMA v1 (frozen, IndexedDB)
+# CONTRACT — DATA SCHEMA v1.1 (frozen, IndexedDB)
+
+**Changelog v1.1:** added event names `project_exported` / `project_imported` for FR-26 and
+`restoreProject()` semantics (replace snapshot + queries in one transaction). Additive.
 
 DB name `ruang-sql`, version `1`. All writes go through `src/db/repositories.ts`.
 Timestamps are epoch milliseconds (`number`). IDs are strings.
